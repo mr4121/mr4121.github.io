@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Mohit Raj, Product Manager">
+<meta property="og:description" content="AI PM and Growth PM. Evals, model choices, funnels and experiments, with working prototypes.">
+<meta property="og:image" content="https://mr4121.github.io/img/poster_1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Mohit Raj, Product Manager</title>
+<meta name="description" content="Mohit Raj: Product Manager for consumer AI and growth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: editorial single column (max 1160px). Each case study is a spread:
+   words on the left, a working phone prototype on the right. Serif numbers, hairlines, one blue accent. */
+:root{
+  --bg:#FAFAF8; --paper:#FFFFFF; --ink:#121212; --muted:#6E6E6A; --faint:#A3A39E; --line:#E6E6E1;
+  --accent:#2038C8; --accent-soft:#ECEFFC; --gain:#16794F; --gain-soft:#E4F3EB; --bar:#D9D9D3;
+  --phone:#0E0E10; --screen:#FFFFFF; --screen-ink:#151515; --screen-muted:#76767A; --screen-line:#ECECEE; --chip:#F3F3F5;
+  --serif:"Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans:"Geist", "Helvetica Neue", system-ui, sans-serif;
+  --mono:"Geist Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F0F10; --paper:#17171A; --ink:#F1F1EC; --muted:#9C9C96; --faint:#66665F; --line:#26262A;
+  --accent:#9AA9FF; --accent-soft:#1C2140; --gain:#5CCB97; --gain-soft:#13291E; --bar:#34343A;
+  --phone:#2A2A2E; --screen:#141416; --screen-ink:#F0F0F0; --screen-muted:#9A9AA0; --screen-line:#26262A; --chip:#222226; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F0F10; --paper:#17171A; --ink:#F1F1EC; --muted:#9C9C96; --faint:#66665F; --line:#26262A;
+  --accent:#9AA9FF; --accent-soft:#1C2140; --gain:#5CCB97; --gain-soft:#13291E; --bar:#34343A;
+  --phone:#2A2A2E; --screen:#141416; --screen-ink:#F0F0F0; --screen-muted:#9A9AA0; --screen-line:#26262A; --chip:#222226; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1160px;margin:0 auto}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.label{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+[data-lens="ai"] .only-growth, [data-lens="growth"] .only-ai{display:none!important}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:color-mix(in srgb, var(--bg) 90%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .wrap{display:flex;align-items:center;gap:24px;padding-block:16px;border-bottom:1px solid var(--line)}
+.mark{font-family:var(--serif);font-size:1.35rem;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:24px;margin-left:auto}
+.top nav a{text-decoration:none;color:var(--muted);font-size:.9rem}
+.top nav a:hover{color:var(--ink)}
+.lens{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex-shrink:0;background:var(--paper)}
+.lens button{font:500 .8rem var(--sans);border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.lens button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (max-width:780px){.top nav{display:none}.top .wrap{justify-content:space-between}}
+
+/* hero */
+.hero{padding-block:clamp(56px,9vw,112px) 56px;display:grid;gap:40px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media (max-width:940px){.hero-grid{grid-template-columns:minmax(0,1fr)}.fan{display:none!important}}
+.hero-text{display:grid;gap:30px;min-width:0}
+.hero .who{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.92rem;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gain);display:inline-block;margin-right:8px;vertical-align:1px}
+.hero h1{font-size:clamp(2.6rem,6.2vw,5.2rem);line-height:1;max-width:15ch}
+.hero h1 em{color:var(--accent)}
+.hero .sub{font-size:1.1rem;color:var(--muted);max-width:50ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font:500 .92rem var(--sans);padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{border-color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toast{font-size:.85rem;color:var(--gain)}
+
+/* hero fan of mini phones */
+.fan{position:relative;height:440px;display:block}
+.fan a{position:absolute;top:50%;left:50%;width:210px;aspect-ratio:506/900;border-radius:30px;background:var(--phone);padding:6px;text-decoration:none;
+  box-shadow:0 30px 60px -24px rgb(0 0 0 / .35);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.fan a:nth-child(1){transform:translate(-118%,-48%) rotate(-9deg)}
+.fan a:nth-child(2){transform:translate(-50%,-54%);z-index:2}
+.fan a:nth-child(3){transform:translate(18%,-48%) rotate(9deg)}
+.fan a:nth-child(1):hover{transform:translate(-122%,-54%) rotate(-11deg)}
+.fan a:nth-child(2):hover{transform:translate(-50%,-60%)}
+.fan a:nth-child(3):hover{transform:translate(22%,-54%) rotate(11deg)}
+.fan .scr{height:100%;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;gap:6px;color:#fff;position:relative}
+.fan img{width:100%;height:100%;object-fit:cover;border-radius:24px;display:block}
+.fan .scr b{font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1}
+.fan .scr span{font-size:.72rem;opacity:.85}
+.fan .s1{background:radial-gradient(120% 70% at 20% 10%, #FFB84D 0%, #E2552E 45%, #7A1E3A 100%)}
+.fan .s2{background:radial-gradient(90% 60% at 50% 30%, #5B79FF 0%, #2038C8 45%, #0B1250 100%)}
+.fan .s3{background:linear-gradient(160deg, #1E7A56 0%, #0D3D2C 100%)}
+.fan .glyph{position:absolute;inset:22% 0 auto;display:grid;place-items:center}
+
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats > div{padding:24px 20px 22px 0;display:grid;gap:8px;align-content:start}
+.stats > div + div{padding-left:20px;border-left:1px solid var(--line)}
+.stats .n{font-family:var(--serif);font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:.95}
+.stats .n i{font-style:normal;color:var(--faint);font-size:.6em;margin-inline:.12em}
+.stats p{font-size:.86rem;color:var(--muted);line-height:1.4;max-width:24ch}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats > div:nth-child(3){padding-left:0;border-left:0}.stats > div:nth-child(n+3){border-top:1px solid var(--line)}}
+.where{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;color:var(--faint);font-size:.9rem}
+.where b{font-family:var(--serif);font-weight:400;font-size:1.45rem;color:var(--ink)}
+
+/* sections */
+section.s{padding-block:clamp(72px,10vw,120px) 0}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:44px}
+.sh h2{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1}
+.sh p{color:var(--muted);max-width:44ch;justify-self:end}
+@media (max-width:820px){.sh{grid-template-columns:minmax(0,1fr)}.sh p{justify-self:start}}
+
+/* case spreads */
+.cases{display:flex;flex-direction:column}
+[data-lens="ai"] .case{order:var(--ai)} [data-lens="growth"] .case{order:var(--gr)}
+.case{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);padding-block:56px;border-top:1px solid var(--line);align-items:start}
+.case:last-child{border-bottom:1px solid var(--line)}
+@media (max-width:980px){.case{grid-template-columns:minmax(0,1fr)}}
+.words{display:grid;gap:18px;align-content:start;min-width:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px 14px}
+.case h3{font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.04}
+.one{color:var(--muted);font-size:1.02rem;max-width:46ch}
+.role{font-size:.88rem;color:var(--muted)}
+.role b{color:var(--ink);font-weight:500}
+.delta{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.delta .from{font-family:var(--serif);font-size:2.2rem;color:var(--faint);line-height:1.1}
+.delta .to{font-family:var(--serif);font-size:3.4rem;line-height:1}
+.delta .arrow{font-family:var(--serif);font-size:1.6rem;color:var(--faint)}
+.delta .cap{font-size:.85rem;color:var(--muted)}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.minis div{display:grid;gap:2px}
+.minis div + div{padding-left:14px;border-left:1px solid var(--line);margin-left:14px}
+.minis b{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1}
+.minis span{font-size:.78rem;color:var(--muted);line-height:1.3}
+details.more summary{cursor:pointer;list-style:none;font-size:.9rem;font-weight:500;display:inline-flex;gap:10px;align-items:center;color:var(--accent)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"↓";transition:transform .2s}
+details.more[open] summary::after{transform:rotate(180deg)}
+details.more .body{display:grid;gap:14px;margin-top:16px;padding-left:16px;border-left:1px solid var(--line)}
+details.more .body p{font-size:.93rem;color:var(--muted)}
+details.more .body b{color:var(--ink);font-weight:500}
+
+/* stage: phone + side notes */
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;min-width:0}
+@media (max-width:640px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center}}
+.side{display:grid;gap:18px;align-content:center;min-width:0}
+.side .hint{font-size:.88rem;color:var(--muted)}
+.side .hint b{color:var(--ink);font-weight:500}
+.chip-ill{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 8px;border-radius:6px;justify-self:start}
+.vpipe{display:grid;gap:0}
+.vpipe div{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;padding-bottom:14px;position:relative}
+.vpipe div::before{content:"";position:absolute;left:6px;top:14px;bottom:0;width:2px;background:var(--line)}
+.vpipe div:last-child::before{display:none}
+.vpipe i{width:14px;height:14px;border-radius:50%;border:2px solid var(--faint);background:var(--paper);margin-top:3px;transition:all .25s}
+.vpipe div.on i{border-color:var(--accent);background:var(--accent)}
+.vpipe div.done i{border-color:var(--gain);background:var(--gain)}
+.vpipe b{font-weight:500;font-size:.9rem;display:block}
+.vpipe span{font-size:.78rem;color:var(--muted)}
+
+/* phone shell */
+.phone{width:288px;max-width:100%;aspect-ratio:9/18.6;background:var(--phone);border-radius:42px;padding:9px;position:relative;box-shadow:0 40px 70px -30px rgb(0 0 0 / .45)}
+.phone::before{content:"";position:absolute;top:17px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:20px;background:var(--phone);z-index:3}
+.screen{height:100%;border-radius:34px;background:var(--screen);color:var(--screen-ink);overflow:hidden;position:relative;display:flex;flex-direction:column;font-size:13px;line-height:1.4}
+.sbar{height:44px;flex-shrink:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 6px;font-size:11px;font-weight:600}
+.appbar{display:flex;align-items:center;gap:8px;padding:8px 14px 10px;border-bottom:1px solid var(--screen-line);flex-shrink:0}
+.appbar b{font-size:14px}
+.appbar .sub2{font-size:11px;color:var(--screen-muted);margin-left:auto}
+.body2{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none}
+.body2::-webkit-scrollbar{display:none}
+.foot{padding:10px 12px 18px;border-top:1px solid var(--screen-line);flex-shrink:0;display:grid;gap:8px}
+.pbtn{border:0;border-radius:12px;padding:11px 12px;font-weight:600;font-size:13px;background:var(--p-accent);color:var(--p-on);cursor:pointer;width:100%}
+.pbtn.ghost{background:var(--chip);color:var(--screen-ink)}
+.pbtn:disabled{opacity:.35;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--screen-line);background:var(--chip);color:var(--screen-ink);border-radius:999px;padding:7px 10px;font-size:11.5px;cursor:pointer;text-align:left}
+.chips button:hover{border-color:var(--screen-muted)}
+.msg{max-width:84%;padding:8px 11px;border-radius:14px;font-size:12.5px;animation:pop .25s ease both}
+.msg.me{align-self:flex-end;background:var(--p-me);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--chip);border-bottom-left-radius:4px}
+.msg .mt{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;padding:2px 6px;border-radius:5px;background:var(--screen);color:var(--screen-muted);margin-top:4px}
+@keyframes pop{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
+.shimmer{height:150px;border-radius:14px;background:linear-gradient(100deg,var(--chip) 30%,var(--screen-line) 50%,var(--chip) 70%);background-size:300% 100%;animation:sh 1.1s linear infinite;align-self:flex-start;width:78%}
+@keyframes sh{from{background-position:100% 0}to{background-position:-100% 0}}
+.poster{align-self:flex-start;width:78%;aspect-ratio:4/5;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden;animation:pop .35s ease both}
+.poster .pk{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.poster .pt{font-family:var(--serif);font-size:25px;line-height:.98}
+.poster .ps{font-size:10.5px;opacity:.92}
+.poster .pb{align-self:flex-start;background:#fff;color:#111;font-weight:700;font-size:10px;padding:5px 8px;border-radius:6px}
+.poster::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgb(255 255 255 / .14)}
+.acts{display:flex;gap:6px;align-self:flex-start}
+.acts button{border:1px solid var(--screen-line);background:var(--screen);color:var(--screen-ink);border-radius:10px;padding:6px 9px;font-size:11px;cursor:pointer}
+.acts button.hit{background:var(--screen-ink);color:var(--screen)}
+.ptoast{position:absolute;left:12px;right:12px;bottom:84px;background:var(--screen-ink);color:var(--screen);font-size:11.5px;padding:9px 11px;border-radius:12px;opacity:0;transform:translateY(8px);transition:all .25s;pointer-events:none;z-index:4}
+.ptoast.show{opacity:1;transform:none}
+.sheet{position:absolute;inset:auto 0 0;background:var(--screen);border-radius:22px 22px 0 0;padding:18px 16px 22px;box-shadow:0 -20px 40px rgb(0 0 0 / .25);transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:5;display:grid;gap:10px}
+.sheet.open{transform:none}
+.sheet h4{margin:0;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.05}
+.sheet ul{margin:0;padding-left:16px;font-size:12px;color:var(--screen-muted);display:grid;gap:3px}
+.scrim{position:absolute;inset:0;background:rgb(0 0 0 / .35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:4}
+.scrim.open{opacity:1;pointer-events:auto}
+
+/* tota */
+.tota{background:linear-gradient(180deg, #F2F5FF 0%, var(--screen) 60%)}
+.modes{display:flex;background:var(--chip);border-radius:999px;padding:3px;margin:8px 14px 0}
+.modes button{flex:1;border:0;background:transparent;color:var(--screen-muted);font-size:11px;font-weight:600;padding:6px;border-radius:999px;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--screen);color:var(--screen-ink);box-shadow:0 1px 3px rgb(0 0 0 / .15)}
+.bird{width:120px;height:120px;margin:14px auto 4px;position:relative}
+.bird .ring{position:absolute;inset:0;border-radius:50%;border:2px solid #1FA653;opacity:0}
+.bird.listen .ring{animation:ring 1.2s ease-out infinite}
+.bird.talk .ring{border-color:#16794F;animation:ring .8s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:.7}to{transform:scale(1.25);opacity:0}}
+.tline{font-size:12px;min-height:54px;padding:0 18px;text-align:center;display:grid;gap:4px;align-content:start}
+.tline .u{color:var(--screen-muted)}
+.tline .r{color:var(--screen-ink);font-weight:500}
+.timer{text-align:center;font-family:var(--mono);font-size:24px;font-weight:500;letter-spacing:-.02em}
+.timer small{display:block;font-family:var(--sans);font-size:10.5px;color:var(--screen-muted);letter-spacing:0;font-weight:400}
+.steps3{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 14px}
+.steps3 span{height:5px;border-radius:9px;background:var(--screen-line);transition:background .2s}
+.steps3 span.on{background:var(--p-on-c)}
+.steps3 span.done{background:var(--p-done)}
+.steps3l{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 14px;font-size:9px;color:var(--screen-muted);text-align:center}
+.hold{width:74px;height:74px;border-radius:50%;border:0;background:var(--p-accent);color:#fff;margin:0 auto;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -8px rgb(31 166 83 / .6);touch-action:none;user-select:none;-webkit-user-select:none}
+.hold.down{transform:scale(.94);background:#16794F}
+.holdcap{text-align:center;font-size:11px;color:var(--screen-muted)}
+
+/* semi */
+.prog{display:flex;gap:4px;padding:10px 14px 0}
+.prog span{flex:1;height:4px;border-radius:9px;background:var(--screen-line);transition:background .3s}
+.prog span.done{background:var(--p-done)}
+.prog span.on{background:var(--p-on-c)}
+.card2{border:1px solid var(--screen-line);border-radius:14px;padding:12px;display:grid;gap:6px}
+.prod{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.prod .img{aspect-ratio:1;border-radius:12px;background:linear-gradient(150deg,#2b2b30,#55555c);position:relative}
+.prod .img::after{content:"";position:absolute;inset:18% 30%;border-radius:6px;background:linear-gradient(160deg,#9CF2D2,#2BA77C)}
+.big2{font-family:var(--serif);font-size:28px;line-height:1}
+.mut{color:var(--screen-muted);font-size:11.5px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.plans button{border:1px solid var(--screen-line);background:var(--screen);color:var(--screen-ink);border-radius:10px;padding:8px 4px;font-size:11px;cursor:pointer;display:grid;gap:1px}
+.plans button b{font-size:13px}
+.plans button[aria-pressed="true"]{border-color:var(--p-on-c);box-shadow:0 0 0 1px var(--p-on-c) inset}
+.fld{display:grid;gap:3px}
+.fld label{font-size:10.5px;color:var(--screen-muted)}
+.fld input{border:1px solid var(--screen-line);border-radius:10px;padding:9px 10px;font-size:12.5px;background:var(--screen);color:var(--screen-ink);font-family:var(--mono)}
+.spin{width:44px;height:44px;border-radius:50%;border:3px solid var(--screen-line);border-top-color:var(--p-on-c);animation:rot .8s linear infinite;margin:20px auto 6px}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ok{width:54px;height:54px;border-radius:50%;background:var(--p-done);color:var(--p-on);display:grid;place-items:center;font-size:26px;margin:10px auto 4px}
+.ctr{text-align:center;display:grid;gap:6px}
+.notif{border-radius:14px;background:var(--chip);padding:10px 12px;display:grid;gap:4px;animation:pop .35s ease both}
+.notif .nh{display:flex;gap:6px;align-items:center;font-size:10.5px;color:var(--screen-muted)}
+.notif .nh i{width:14px;height:14px;border-radius:4px;background:#16794F;display:inline-block}
+.notif .pay{justify-self:start;background:#25D366;color:#05221A;border:0;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:600;cursor:pointer}
+
+/* expert teams */
+.match{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(90deg,#0D3D2C,#1E7A56);color:#fff;flex-shrink:0}
+.match b{font-size:13px}
+.match span{font-size:10.5px;opacity:.85}
+.count{display:grid;grid-template-columns:1fr 1fr;padding:8px 14px;border-bottom:1px solid var(--screen-line);font-size:11px;color:var(--screen-muted);flex-shrink:0}
+.count b{display:block;font-size:16px;color:var(--screen-ink)}
+.count div:last-child{text-align:right}
+.pl{display:grid;grid-template-columns:30px 1fr auto auto;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid var(--screen-line);font-size:12px}
+.pl .av{width:30px;height:30px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:10px;font-weight:600;color:var(--screen-muted)}
+.pl .nm span{display:block;font-size:10px;color:var(--screen-muted)}
+.pl .cr{font-family:var(--mono);font-size:11px;color:var(--screen-muted)}
+.pl .add{width:26px;height:26px;border-radius:50%;border:1px solid var(--screen-line);background:var(--screen);color:var(--screen-ink);cursor:pointer;font-size:15px;line-height:1}
+.pl.sel{background:color-mix(in srgb, #16794F 9%, transparent)}
+.pl.sel .add{background:#16794F;border-color:#16794F;color:#fff}
+.pl .cap{font-family:var(--mono);font-size:9px;background:#2038C8;color:#fff;border-radius:4px;padding:1px 4px;margin-left:4px}
+.xbtn{border:0;border-radius:12px;padding:10px;font-weight:600;font-size:12.5px;cursor:pointer;background:linear-gradient(90deg,#2038C8,#4B63F0);color:#fff;display:flex;justify-content:center;gap:6px;align-items:center}
+
+
+/* real screens */
+.real{grid-column:1 / -1;display:grid;gap:14px;min-width:0}
+.real .rh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.real .rh img{width:36px;height:36px;border-radius:9px}
+.real .rh b{font-weight:500;font-size:.95rem}
+.real .rh a{margin-left:auto;font-size:.88rem;color:var(--accent);text-decoration:none;white-space:nowrap}
+.real .rh a:hover{text-decoration:underline}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip img{height:clamp(300px,42vw,420px);width:auto;aspect-ratio:506/900;border-radius:16px;border:1px solid var(--line);scroll-snap-align:start;flex-shrink:0;background:var(--paper)}
+.shot{margin:0;display:grid;gap:8px;flex-shrink:0;scroll-snap-align:start}
+.shot img{scroll-snap-align:none}
+.shot figcaption{font-size:.8rem;color:var(--muted);max-width:28ch}
+/* prototype themes, matched to each real app (fixed looks in both page themes) */
+.screen{--p-accent:var(--screen-ink);--p-on:var(--screen);--p-me:#2038C8;--p-on-c:#2038C8;--p-done:#16794F}
+.th-poster{--screen:#0D0A1C;--screen-ink:#F3F1FF;--screen-muted:#9C95C6;--screen-line:#251F45;--chip:#1A1533;--p-accent:#7357FF;--p-on:#FFFFFF;--p-me:#7357FF;--p-on-c:#7357FF}
+.th-semi{--screen:#0A2620;--screen-ink:#EAF6F1;--screen-muted:#8CB5A6;--screen-line:#16443A;--chip:#11362D;--p-accent:#62E6B5;--p-on:#05221A;--p-on-c:#62E6B5;--p-done:#62E6B5}
+.th-tota{--screen:#F1F9F3;--screen-ink:#14241A;--screen-muted:#5E7566;--screen-line:#DCEBE0;--chip:#E2F1E6;--p-accent:#1FA653;--p-on:#FFFFFF;--p-on-c:#1FA653;--p-done:#1FA653}
+.th-tota.tota{background:linear-gradient(180deg,#E3F6E8 0%,#F7FCF8 65%)!important}
+
+/* lab rows */
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1fr);gap:20px;padding-block:18px;border-bottom:1px solid var(--line);align-items:baseline}
+.row .k{font-family:var(--serif);font-size:1.3rem;line-height:1.15}
+.row .k small{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+.row .m{font-size:.95rem}
+.row .m span{display:block;font-size:.82rem;color:var(--muted)}
+.row .r{font-family:var(--serif);font-size:1.45rem;text-align:right;color:var(--gain);line-height:1.1}
+.row .r small{display:block;font-family:var(--sans);font-size:.75rem;color:var(--muted)}
+.row .r.plain{color:var(--ink);font-size:1.05rem;font-family:var(--sans)}
+.row .r.none{color:var(--faint);font-size:1.1rem}
+.row.head{padding-block:10px}
+.row.head > *{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.row.head > :last-child{text-align:right}
+@media (max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto}.row .m{grid-column:1 / -1;order:3}.row.head{display:none}}
+
+/* beliefs */
+.beliefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media (max-width:880px){.beliefs{grid-template-columns:minmax(0,1fr)}}
+.belief{display:grid;gap:14px;align-content:start;border-top:1px solid var(--ink);padding-top:18px}
+.belief q{font-family:var(--serif);font-size:clamp(1.7rem,2.6vw,2.1rem);line-height:1.1;quotes:"“" "”"}
+.belief p{font-size:.92rem;color:var(--muted)}
+
+/* prototype gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.gal{grid-template-columns:minmax(0,1fr)}}
+.gcard{display:grid;gap:12px;text-decoration:none;align-content:start}
+.gthumb{aspect-ratio:4/3;border-radius:16px;border:1px solid var(--line);overflow:hidden;position:relative;display:grid;place-items:center;background:var(--paper)}
+.gthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.gcard:hover .gthumb img{transform:scale(1.04)}
+.gthumb .win{width:76%;height:70%;border-radius:10px;background:#fff;box-shadow:0 18px 30px -16px rgb(0 0 0 / .35);display:grid;grid-template-rows:14px 1fr;overflow:hidden;transition:transform .3s}
+.gcard:hover .win{transform:translateY(-4px) scale(1.02)}
+.gthumb .win i{display:block;background:#EDEDEF;position:relative}
+.gthumb .win i::before{content:"";position:absolute;left:6px;top:4px;width:18px;height:6px;border-radius:3px;background:radial-gradient(circle at 3px 3px,#ff5f57 2.4px,transparent 2.6px),radial-gradient(circle at 9px 3px,#febc2e 2.4px,transparent 2.6px),radial-gradient(circle at 15px 3px,#28c840 2.4px,transparent 2.6px)}
+.gthumb .win div{padding:10px;display:grid;gap:6px;align-content:start}
+.gthumb .win s{display:block;height:7px;border-radius:4px;background:#E6E6EA;text-decoration:none}
+.gthumb .win s.k{height:22px;border-radius:6px}
+.g1{background:linear-gradient(150deg,#0D3D2C,#1E7A56)} .g1 .win s.k{background:#CFE9DC}
+.g2{background:linear-gradient(150deg,#1B2A7A,#2038C8)} .g2 .win s.k{background:#D9DFFB}
+.g3{background:linear-gradient(150deg,#7A3B12,#D9772B)} .g3 .win s.k{background:#F6DFC9}
+.g4{background:linear-gradient(150deg,#1A1A1E,#4A4A55)} .g4 .win s.k{background:#E2E2E8}
+.gcard b{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.1}
+.gcard span{font-size:.86rem;color:var(--muted)}
+.gcard em{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--accent)}
+
+/* experience */
+.jobs{border-top:1px solid var(--ink)}
+.job{display:grid;grid-template-columns:140px minmax(0,1fr) minmax(0,1fr);gap:20px;padding-block:18px;border-bottom:1px solid var(--line);align-items:baseline}
+.job .y{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.job .c{font-family:var(--serif);font-size:1.4rem;line-height:1.15}
+.job .c small{display:block;font-family:var(--sans);font-size:.84rem;color:var(--muted)}
+.job .h{font-size:.92rem;color:var(--muted)}
+.job .h b{color:var(--ink);font-weight:500}
+@media (max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{padding-block:clamp(88px,12vw,140px) 56px;display:grid;gap:28px}
+.contact h2{font-size:clamp(2.8rem,7.6vw,6.2rem);line-height:.98;max-width:13ch}
+.contact h2 em{color:var(--accent)}
+.contact .mail{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2rem);user-select:all;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--faint);font-size:.82rem}
+</style>
+<style>img{max-width:100%}[hidden]{display:none!important}body{margin:0}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Mohit Raj</a>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#proof">Proof</a><a href="#prototypes">Prototypes</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <div class="lens" role="group" aria-label="View as">
+      <button id="lens-ai" type="button" data-set="ai" aria-pressed="true">AI PM</button>
+      <button id="lens-growth" type="button" data-set="growth" aria-pressed="false">Growth PM</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="who"><span><span class="dot"></span>Open to AI PM and Growth PM roles</span><span>Product Manager · Bengaluru</span></div>
+      <h1 class="only-ai">I ship consumer AI products that people <em>come back to</em>, and make them cheaper to run.</h1>
+      <h1 class="only-growth">I find where users drop off, and fix it with <em>experiments</em>.</h1>
+      <p class="sub only-ai">3+ years in B2C. Today I own model choices, evals, cost and latency across three live products.</p>
+      <p class="sub only-growth">3+ years growing B2C products across gaming, consumer AI and fintech.</p>
+      <div class="ctas">
+        <button class="btn solid" type="button" id="copy-1">Copy email</button>
+        <a class="btn" href="#work">Try the prototypes ↓</a>
+        <a class="btn" href="https://www.linkedin.com/in/raj-mohit/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <span class="toast" id="toast-1" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="fan" aria-label="My products">
+      <a href="#case-poster" aria-label="Magic Poster"><img src="img/poster_1.jpg" alt="Magic Poster on Google Play: type it, get a poster"></a>
+      <a href="#case-tota" aria-label="Tota AI"><img src="img/tota_1.jpg" alt="Tota AI on Google Play: meet Mithu, your AI parrot"></a>
+      <a href="#case-semi" aria-label="sEMI"><img src="img/semi_1.jpg" alt="sEMI on Google Play: shop on EMI, pay month by month"></a>
+    </div>
+  </div>
+
+  <div class="stats only-ai">
+    <div><span class="n num">−62%</span><p>generation cost on Magic Poster</p></div>
+    <div><span class="n num">6s<i>→</i>3s</span><p>voice turn latency on Tota AI</p></div>
+    <div><span class="n num">47%</span><p>M2 retention on a generative AI app</p></div>
+    <div><span class="n num">1,000</span><p>real complaints turned into a release eval</p></div>
+  </div>
+  <div class="stats only-growth">
+    <div><span class="n num">4.7×</span><p>landing-to-paid conversion, 3% to 14%</p></div>
+    <div><span class="n num">32<i>→</i>6%</span><p>funnel abandonment at Games24x7</p></div>
+    <div><span class="n num">₹3Cr</span><p>incremental revenue in IPL 2025</p></div>
+    <div><span class="n num">95%</span><p>EMI recovery on a 0→1 fintech app</p></div>
+  </div>
+  <div class="where"><span class="label">Shipped at</span><b>Primetrace</b><b>Games24x7</b><b>Ingenebral</b></div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="bird">
+      <ellipse cx="60" cy="70" rx="34" ry="36" fill="#3BB273"/>
+      <ellipse cx="60" cy="80" rx="20" ry="22" fill="#B9EBC9"/>
+      <circle cx="60" cy="42" r="26" fill="#3BB273"/>
+      <circle cx="50" cy="38" r="7.5" fill="#fff"/><circle cx="51.5" cy="38.5" r="3.6" fill="#111"/>
+      <circle cx="70" cy="38" r="7.5" fill="#fff"/><circle cx="71.5" cy="38.5" r="3.6" fill="#111"/>
+      <path d="M53 50 Q60 46 67 50 Q62 64 60 64 Q58 64 53 50Z" fill="#E2552E"/>
+      <path d="M48 18 Q56 6 60 18 Q66 8 72 18" stroke="#3BB273" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<section class="s" id="work">
+  <div class="sh"><h2>Selected work</h2><p>Each case study has a working prototype beside it. Tap through it, then open the full story.</p></div>
+  <div class="cases">
+
+    <!-- Magic Poster -->
+    <article class="case" id="case-poster" style="--ai:1;--gr:2">
+      <div class="words">
+        <div class="tags"><span class="label">Magic Poster</span><span class="label">Generative AI · 0→1</span></div>
+        <h3 class="only-ai">No prompt ships until it fixes 1,000 real complaints</h3>
+        <h3 class="only-growth">Landing-to-paid from 3% to 14%</h3>
+        <p class="one only-ai">Users describe a poster; AI writes and renders it. I built the eval that decides which prompts reach users.</p>
+        <p class="one only-growth">A conversational AI poster app. I redesigned onboarding and the paywall to show value first, and A/B tested it.</p>
+        <div class="delta only-growth"><span class="from num">3%</span><span class="arrow">→</span><span class="to num">14%</span><span class="cap">landing-to-paid</span></div>
+        <div class="minis"><div><b>47%</b><span>M2 retention</span></div><div><b>−62%</b><span>generation cost</span></div><div><b>21s</b><span>P95 generation</span></div></div>
+        <p class="role"><b>My role</b> · product and prompt lead, model choice, experiments, unit economics</p>
+        <details class="more"><summary>Read the story</summary><div class="body">
+          <p><b>Problem.</b> Prompt changes were judged by gut feel, and a "better" prompt could bring back failures users had already reported.</p>
+          <p><b>Insight.</b> Every dislike is a labelled failure with the prompt that caused it. Users had already written the test set.</p>
+          <p><b>Decisions.</b> Gemini 3.5 Flash for prompts and GPT Image 2 for images, picked after testing alternatives. Two gates: an offline eval (beat production by ≥80% and fix the original complaints), then live buckets judged on like, dislike, save and share. A feedback agent feeding a personalised home feed cut generation cost by ~62%.</p>
+          <p><b>Growth.</b> Value-first onboarding and paywall, A/B tested: 3% → 14% landing-to-paid.</p>
+        </div></details>
+      </div>
+      <div class="stage">
+        <div class="phone"><div class="screen th-poster" id="mp">
+          <div class="sbar"><span>9:41</span><span>5G</span></div>
+          <div class="appbar"><b>Magic Poster</b><span class="sub2" id="mp-count">1 free poster</span></div>
+          <div class="body2" id="mp-body">
+            <div class="msg bot">Hi! What are we making today? Pick one or type your own.</div>
+            <div class="chips" id="mp-chips">
+              <button type="button" data-i="0">Diwali sale for my bakery</button>
+              <button type="button" data-i="1">Grand opening, yoga studio</button>
+              <button type="button" data-i="2">Weekend deal, phone repair</button>
+            </div>
+          </div>
+          <div class="ptoast" id="mp-toast"></div>
+          <div class="scrim" id="mp-scrim"></div>
+          <div class="sheet" id="mp-sheet" role="dialog" aria-label="Upgrade">
+            <span class="mut">You've seen what it can do</span>
+            <h4>Keep creating with Pro</h4>
+            <ul><li>Unlimited posters</li><li>HD downloads, no watermark</li><li>Your logo and colours on every poster</li></ul>
+            <button class="pbtn" type="button" id="mp-trial">Start free trial</button>
+            <button class="pbtn ghost" type="button" id="mp-later">Maybe later</button>
+          </div>
+        </div></div>
+        <div class="side">
+          <span class="chip-ill">Interactive prototype</span>
+          <p class="hint only-ai"><b>Make a poster, then dislike it.</b> That report joins the eval set every new prompt must beat.</p>
+          <p class="hint only-growth"><b>Make two posters.</b> The paywall appears only after you've seen a result: value first, then the ask.</p>
+          <div class="vpipe" id="mp-pipe">
+            <div><i></i><p><b>Write the brief</b><span>Gemini 3.5 Flash</span></p></div>
+            <div><i></i><p><b>Render the poster</b><span>GPT Image 2</span></p></div>
+            <div><i></i><p><b>Collect the signal</b><span>like, dislike, save, share</span></p></div>
+          </div>
+        </div>
+      </div>
+      <div class="real">
+        <div class="rh"><img src="img/poster_icon.jpg" alt=""><b>The real app</b><span class="label">Live on Google Play</span><a href="https://play.google.com/store/apps/details?id=com.magicposter.business.aipostermaker" target="_blank" rel="noopener">View on Google Play ↗</a></div>
+        <div class="strip"><img src="img/poster_1.jpg" alt="Magic Poster screenshot: type it, get a poster" loading="lazy"><img src="img/poster_2.jpg" alt="Magic Poster screenshot: set up your business once" loading="lazy"><img src="img/poster_3.jpg" alt="Magic Poster screenshot: AI does the design work" loading="lazy"><img src="img/poster_4.jpg" alt="Magic Poster screenshot: save and share" loading="lazy"><img src="img/poster_5.jpg" alt="Magic Poster screenshot: a fresh poster every morning" loading="lazy"></div>
+      </div>
+    </article>
+
+    <!-- Tota AI -->
+    <article class="case only-ai" id="case-tota" style="--ai:2;--gr:9">
+      <div class="words">
+        <div class="tags"><span class="label">Tota AI</span><span class="label">Voice AI · India</span></div>
+        <h3>Voice replies in under 3 seconds, and sessions three times longer</h3>
+        <p class="one">A voice companion people talk to in English, Hindi or Hinglish. Three models run in a row, and every second of silence feels broken.</p>
+        <div class="delta"><span class="from num">~6s</span><span class="arrow">→</span><span class="to num">&lt;3s</span><span class="cap">per voice turn</span></div>
+        <div class="minis"><div><b>3×</b><span>session length</span></div><div><b>13 min</b><span>average session</span></div><div><b>26%</b><span>M3 retention</span></div></div>
+        <p class="role"><b>My role</b> · launch owner, model and vendor choice, fallbacks, latency</p>
+        <details class="more"><summary>Read the story</summary><div class="body">
+          <p><b>Problem.</b> About 6 seconds between the user finishing and hearing a reply. Conversations felt like walkie-talkie calls.</p>
+          <p><b>What I tested.</b> Hold-to-speak, so the app knows exactly when the user has finished. Turns dropped under 3 seconds.</p>
+          <p><b>Stack.</b> IndicConformer for speech to text; self-hosted Gemma 26B with a Gemini 3.1 Flash Lite fallback; Smallest AI Lightning v3.1 voice with a Gemini 2.5 Flash TTS fallback; persistent memory.</p>
+          <p><b>Next.</b> Personalisation for news, weather, songs and horoscope: daily reasons to come back.</p>
+        </div></details>
+      </div>
+      <div class="stage">
+        <div class="phone"><div class="screen tota th-tota">
+          <div class="sbar"><span>9:41</span><span>5G</span></div>
+          <div class="appbar"><b>Tota AI</b><span class="sub2">Mithu</span></div>
+          <div class="modes" role="group" aria-label="Turn mode">
+            <button type="button" id="tt-old" aria-pressed="false">Before: auto-detect</button>
+            <button type="button" id="tt-new" aria-pressed="true">After: hold to speak</button>
+          </div>
+          <div class="bird" id="tt-bird"><div class="ring"></div><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><use href="#bird"/></svg></div>
+          <div class="tline" id="tt-line"><span class="u">Hold the button and ask Mithu something.</span></div>
+          <div class="timer num" id="tt-timer">0.0s<small>time to first word of the reply</small></div>
+          <div class="steps3" id="tt-steps"><span></span><span></span><span></span><span></span></div>
+          <div class="steps3l"><span id="tt-l0">Listen</span><span>STT</span><span>LLM</span><span>TTS</span></div>
+          <div style="flex:1"></div>
+          <div class="foot" style="border:0">
+            <button class="hold" type="button" id="tt-hold" aria-label="Hold to speak"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+            <span class="holdcap" id="tt-cap">Hold to speak</span>
+          </div>
+        </div></div>
+        <div class="side">
+          <span class="chip-ill">Interactive prototype</span>
+          <p class="hint"><b>Try both modes.</b> In the old mode the app waits for silence before it starts thinking. Hold-to-speak removes that wait.</p>
+          <div class="vpipe" id="tt-pipe">
+            <div><i></i><p><b>Speech to text</b><span>IndicConformer</span></p></div>
+            <div><i></i><p><b>LLM and memory</b><span>Gemma 26B · fallback Gemini 3.1 Flash Lite</span></p></div>
+            <div><i></i><p><b>Text to speech</b><span>Smallest AI Lightning · fallback Gemini 2.5 Flash TTS</span></p></div>
+          </div>
+          <p class="hint" style="font-size:.78rem">Timings are simulated to match the measured totals (~6s before, under 3s after).</p>
+        </div>
+      </div>
+
+      <div class="real">
+        <div class="rh"><img src="img/tota_icon.jpg" alt=""><b>The real app</b><span class="label">Live on Google Play</span><a href="https://play.google.com/store/apps/details?id=com.primetrace.companion.tota.ai" target="_blank" rel="noopener">View on Google Play ↗</a></div>
+        <div class="strip"><img src="img/tota_1.jpg" alt="Tota AI screenshot: meet Mithu" loading="lazy"><img src="img/tota_2.jpg" alt="Tota AI screenshot: just talk, no typing" loading="lazy"><img src="img/tota_3.jpg" alt="Tota AI screenshot: talks in Hindi, English or Hinglish" loading="lazy"><img src="img/tota_4.jpg" alt="Tota AI screenshot: always up for a chat" loading="lazy"><img src="img/tota_5.jpg" alt="Tota AI screenshot: make him yours" loading="lazy"><img src="img/tota_6.jpg" alt="Tota AI screenshot: private and simple" loading="lazy"></div>
+      </div>
+    </article>
+
+    <!-- sEMI -->
+    <article class="case" id="case-semi" style="--ai:3;--gr:3">
+      <div class="words">
+        <div class="tags"><span class="label">sEMI</span><span class="label">Fintech · 0→1</span></div>
+        <h3>From idea to 570+ buyers at a ₹47 CAC</h3>
+        <p class="one">Shop now, pay in EMIs through a partner NBFC. I built it from lender onboarding to launch, then fixed checkout and repayment.</p>
+        <div class="delta"><span class="from num">3%</span><span class="arrow">→</span><span class="to num">15%</span><span class="cap">checkout, final step</span></div>
+        <div class="minis"><div><b>95%</b><span>EMI recovery</span></div><div><b>7→12%</b><span>funnel conversion</span></div><div><b>₹5L+</b><span>gross GMV</span></div></div>
+        <p class="role"><b>My role</b> · product owner from day one</p>
+        <details class="more"><summary>Read the story</summary><div class="body">
+          <p><b>Problem.</b> An EMI checkout asks for identity, a credit decision, a legal agreement and a payment mandate. Every step loses people, and every missed EMI is lost money.</p>
+          <p><b>Insight.</b> In lending, recovery is part of the product.</p>
+          <p><b>Shipped.</b> A redesigned home feed (7% → 12%) and checkout (3% → 15% final step). WhatsApp reminders and a Pay Now gate took recovery to 95%. An ops CMS for orders, EMIs and refunds cut complaints.</p>
+          <p><b>Discipline.</b> Tested demand small before spending on growth: 10K installs at a ₹47 CAC.</p>
+        </div></details>
+      </div>
+      <div class="stage">
+        <div class="phone"><div class="screen th-semi">
+          <div class="sbar"><span>9:41</span><span>5G</span></div>
+          <div class="appbar"><b>sEMI</b><span class="sub2" id="se-step">Step 1 of 6</span></div>
+          <div class="prog" id="se-prog"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="body2" id="se-body"></div>
+          <div class="foot" id="se-foot"></div>
+        </div></div>
+        <div class="side">
+          <span class="chip-ill">Interactive prototype</span>
+          <p class="hint"><b>Buy a watch on EMI.</b> Product, plan, KYC, credit check, e-sign and AutoPay, then the repayment reminder that took recovery to 95%.</p>
+          <div class="vpipe" id="se-pipe">
+            <div><i></i><p><b>Pick a plan</b><span>EMI shown before checkout</span></p></div>
+            <div><i></i><p><b>KYC and credit check</b><span>PAN, date of birth, pincode</span></p></div>
+            <div><i></i><p><b>Agreement</b><span>Aadhaar e-sign</span></p></div>
+            <div><i></i><p><b>UPI AutoPay</b><span>mandate for monthly EMIs</span></p></div>
+            <div><i></i><p><b>Repayment</b><span>WhatsApp reminder and Pay Now</span></p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="real">
+        <div class="rh"><img src="img/semi_icon.jpg" alt=""><b>The real app</b><span class="label">Live on Google Play</span><a href="https://play.google.com/store/apps/details?id=com.semi.emi.onlineshopping.android" target="_blank" rel="noopener">View on Google Play ↗</a></div>
+        <div class="strip"><img src="img/semi_1.jpg" alt="sEMI screenshot: shop on EMI" loading="lazy"><img src="img/semi_2.jpg" alt="sEMI screenshot: choose how many months" loading="lazy"><img src="img/semi_3.jpg" alt="sEMI screenshot: EMI on every product" loading="lazy"><img src="img/semi_4.jpg" alt="sEMI screenshot: shop by category" loading="lazy"><img src="img/semi_5.jpg" alt="sEMI screenshot: your limit, always in view" loading="lazy"></div>
+      </div>
+    </article>
+
+    <!-- Expert Teams -->
+    <article class="case" id="case-expert" style="--ai:4;--gr:1">
+      <div class="words">
+        <div class="tags"><span class="label">Games24x7 · My11Circle</span><span class="label">Fantasy sports</span></div>
+        <h3>Create Team abandonment from 32% to 6%</h3>
+        <p class="one">Late joiners had minutes to pick 11 players, and many quit halfway. Expert Teams gave them a curated lineup to start from.</p>
+        <div class="delta"><span class="from num">32%</span><span class="arrow">→</span><span class="to num">6%</span><span class="cap">abandonment</span></div>
+        <div class="minis"><div><b>+21%</b><span>revenue</span></div><div><b>−45%</b><span>last-minute drop-offs</span></div><div><b>₹3Cr</b><span>Fantasy Tips, IPL</span></div></div>
+        <p class="role"><b>My role</b> · problem, PRD, metrics, flows, UAT, post-launch iteration</p>
+        <details class="more"><summary>Read the story</summary><div class="body">
+          <p><b>Insight.</b> Funnels showed decision fatigue at players 5 to 7, worse in smaller matches. Users were already searching the Tips section for expert help.</p>
+          <p><b>Bet.</b> Start from an expert lineup and edit it, instead of an empty slate. Designed for two groups: quick joiners and reference seekers.</p>
+          <p><b>Result.</b> Abandonment 32% → 6%, revenue +21%, last-minute drop-offs −45%, strong repeat use.</p>
+        </div></details>
+      </div>
+      <div class="stage">
+        <div class="phone"><div class="screen">
+          <div class="sbar"><span>9:41</span><span>5G</span></div>
+          <div class="match"><div><b>Lions vs Tigers</b><span style="display:block">Toss done · starts in 06:00</span></div><span>Create team</span></div>
+          <div class="count"><div>Players<b id="xt-n">0/11</b></div><div>Credits left<b id="xt-c">100</b></div></div>
+          <div class="body2" style="gap:0;padding-top:6px" id="xt-list"></div>
+          <div class="foot">
+            <button class="xbtn" type="button" id="xt-expert">★ Start from Expert Team</button>
+            <button class="pbtn" type="button" id="xt-join" disabled>Pick 11 players</button>
+          </div>
+          <div class="ptoast" id="xt-toast"></div>
+        </div></div>
+        <div class="side">
+          <span class="chip-ill">Interactive prototype</span>
+          <p class="hint"><b>Try it both ways.</b> Pick players one by one and feel the stall around player 6. Then start from the Expert Team and edit.</p>
+          <a class="btn" href="https://my-circle-magic.lovable.app/" target="_blank" rel="noopener" style="justify-self:start">Full prototype on Lovable ↗</a>
+        </div>
+      </div>
+<div class="real">
+        <div class="rh"><b>The real app</b><span class="label">My11Circle · Games24x7</span><a href="https://my-circle-magic.lovable.app/" target="_blank" rel="noopener">Open my prototype ↗</a></div>
+        <div class="strip"><figure class="shot"><img src="img/expert_et.jpg" alt="My11Circle Expert Teams launch creative: make your team and join contests in minutes" loading="lazy"></figure><figure class="shot"><img src="img/expert_store.jpg" alt="My11Circle on Google Play: one stop cricket destination" loading="lazy"></figure><figure class="shot"><img src="img/expert_contests.jpg" alt="My11Circle contest list with a new Expert Teams tab and an Expert Teams Available banner" loading="lazy"></figure><figure class="shot"><img src="img/expert_createteam.jpg" alt="My11Circle Create Team screen: pick 11 players with 100 credits" loading="lazy"></figure></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="s" id="proof">
+  <div class="sh only-ai"><h2>The stack, and why</h2><p>Each model was chosen for quality, speed and cost, with a fallback where failure would leave users in silence.</p></div>
+  <div class="sh only-growth"><h2>Experiment log</h2><p>The bets behind the numbers, including the version that lost.</p></div>
+  <div class="rows only-ai">
+    <div class="row head"><span>Job</span><span>Model</span><span>Fallback</span></div>
+    <div class="row"><span class="k">Prompt writing<small>Magic Poster</small></span><span class="m">Gemini 3.5 Flash<span>picked after testing alternatives</span></span><span class="r none">–</span></div>
+    <div class="row"><span class="k">Image generation<small>Magic Poster</small></span><span class="m">GPT Image 2<span>21s P95 end to end</span></span><span class="r none">–</span></div>
+    <div class="row"><span class="k">Speech to text<small>Tota AI</small></span><span class="m">IndicConformer<span>built for Indian languages and Hinglish</span></span><span class="r none">–</span></div>
+    <div class="row"><span class="k">Conversation<small>Tota AI</small></span><span class="m">Gemma 26B, self-hosted<span>with persistent memory</span></span><span class="r plain">Gemini 3.1 Flash Lite</span></div>
+    <div class="row"><span class="k">Text to speech<small>Tota AI</small></span><span class="m">Smallest AI Lightning v3.1<span>low-latency Hindi voice</span></span><span class="r plain">Gemini 2.5 Flash TTS</span></div>
+  </div>
+  <div class="rows only-growth">
+    <div class="row head"><span>Where</span><span>Bet</span><span>Result</span></div>
+    <div class="row"><span class="k">Games24x7<small>FTUE</small></span><span class="m">Clarity-first onboarding vs the shorter one the team preferred<span>Short version dropped; clarity became the platform standard</span></span><span class="r">3 : 1<small>for clarity</small></span></div>
+    <div class="row"><span class="k">Games24x7<small>Expert Teams</small></span><span class="m">An expert lineup cuts decision fatigue</span><span class="r">32 → 6%<small>abandonment</small></span></div>
+    <div class="row"><span class="k">Games24x7<small>VIP</small></span><span class="m">VIP Monetisation feature</span><span class="r">+300%<small>average spend</small></span></div>
+    <div class="row"><span class="k">Games24x7<small>Fantasy Tips</small></span><span class="m">Tips during IPL 2025</span><span class="r">₹3Cr<small>incremental revenue</small></span></div>
+    <div class="row"><span class="k">Magic Poster<small>Paywall</small></span><span class="m">Show value before the paywall</span><span class="r">3 → 14%<small>landing-to-paid</small></span></div>
+    <div class="row"><span class="k">Ingenebral<small>Subscriptions</small></span><span class="m">Trial-to-autopay with value-led paywalls<span>Payment drop-off −31%</span></span><span class="r">+22%<small>trial-to-paid</small></span></div>
+    <div class="row"><span class="k">Ingenebral<small>Habits</small></span><span class="m">Daily goals, streaks, personalised revision<span>Engagement +24%</span></span><span class="r">+18%<small>D7 retention</small></span></div>
+    <div class="row"><span class="k">sEMI<small>Collections</small></span><span class="m">WhatsApp reminders and a Pay Now gate</span><span class="r">95%<small>EMI recovery</small></span></div>
+  </div>
+</section>
+
+<section class="s" id="beliefs">
+  <div class="sh"><h2>What I believe</h2><p>Three opinions I'd defend in any interview.</p></div>
+  <div class="beliefs">
+    <div class="belief"><q>Shorter isn't always better.</q><p>The clarity-first onboarding beat the short one 3 to 1.</p></div>
+    <div class="belief"><q>Your users already wrote your eval.</q><p>Every dislike is a labelled failure. Start there.</p></div>
+    <div class="belief"><q>In fintech, recovery is the product.</q><p>A sale that isn't repaid is growth that loses money.</p></div>
+  </div>
+</section>
+
+<section class="s" id="prototypes">
+  <div class="sh"><h2>More prototypes</h2><p>Ideas I built with AI tools to test fast before asking engineers for time. Independent work.</p></div>
+  <div class="gal">
+    <a class="gcard" href="https://my-circle-magic.lovable.app/" target="_blank" rel="noopener"><div class="gthumb g1"><img src="img/expert_et.jpg" alt="Expert Teams on My11Circle: make your team and join contests in minutes" loading="lazy" style="object-position:center 8%"></div><b>Expert Teams</b><span>Guided team creation for My11Circle</span><em>Open on Lovable ↗</em></a>
+    <a class="gcard" href="https://auto-debit.lovable.app/" target="_blank" rel="noopener"><div class="gthumb g2"><img src="img/proto_kotak.jpg" alt="EMI auto-debit prototype: set up auto-debit for EMI on Kotak811" loading="lazy" style="object-position:center top"></div><b>EMI auto-debit</b><span>Mandate setup flow, designed for Kotak811</span><em>Open on Lovable ↗</em></a>
+    <a class="gcard" href="https://pm-adventure-guide.lovable.app/" target="_blank" rel="noopener"><div class="gthumb g3"><img src="img/proto_homerun.jpg" alt="Homerun prototype: build beautiful homes in less than 60 minutes" loading="lazy" style="object-position:center"></div><b>Homerun</b><span>Quick commerce for home builders and contractors</span><em>Open on Lovable ↗</em></a>
+    <a class="gcard" href="https://a2ztrade.lovable.app/" target="_blank" rel="noopener"><div class="gthumb g4"><img src="img/proto_trade.jpg" alt="021 trading workspace prototype: a calmer way to learn what your money is doing" loading="lazy" style="object-position:left top"></div><b>021 trading workspace</b><span>A calmer first trading experience for beginners</span><em>Open on Lovable ↗</em></a>
+  </div>
+</section>
+
+<section class="s" id="about">
+  <div class="sh"><h2>Experience</h2><p>Content and UX first, then product. I also co-founded a school transport company.</p></div>
+  <div class="jobs">
+    <div class="job"><span class="y">2026 – now</span><span class="c">Primetrace<small>Product Manager, AI and growth</small></span><span class="h">Magic Poster, Tota AI and sEMI</span></div>
+    <div class="job"><span class="y">2025 – 2026</span><span class="c">Ingenebral<small>Product Manager</small></span><span class="h"><b>+28%</b> activation on an AI exam-prep app</span></div>
+    <div class="job"><span class="y">2023 – 2025</span><span class="c">Games24x7<small>Associate PM, My11Circle</small></span><span class="h"><b>₹3Cr</b> from Fantasy Tips · <b>+300%</b> VIP spend</span></div>
+    <div class="job"><span class="y">2021 – 2023</span><span class="c">Arride Cabs<small>Co-founder</small></span><span class="h"><b>50+</b> vehicles across 5 schools</span></div>
+    <div class="job"><span class="y">2018 – 2022</span><span class="c">upGrad, BlueApps<small>Content Team Lead</small></span><span class="h">Built a <b>20-person</b> team behind 10× revenue</span></div>
+    <div class="job"><span class="y">2022 – 2023</span><span class="c">IIIT Bengaluru<small>PG, Data Analytics</small></span><span class="h">IBM AI Product Management certificate</span></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <span class="label">Contact</span>
+  <h2 class="only-ai">Building consumer AI? <em>Let's talk.</em></h2>
+  <h2 class="only-growth">Have a funnel to fix? <em>Let's talk.</em></h2>
+  <span class="mail">raj.mohitthakur@gmail.com</span>
+  <div class="ctas">
+    <button class="btn solid" type="button" id="copy-2">Copy email</button>
+    <a class="btn" href="https://www.linkedin.com/in/raj-mohit/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <span class="toast" id="toast-2" aria-live="polite"></span>
+  </div>
+</section>
+
+<footer><span>Mohit Raj · Bengaluru</span><span>All numbers are from shipped work. Prototypes are illustrative.</span></footer>
+</main>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  function $(id){ return document.getElementById(id); }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  /* lens */
+  function setLens(l, write){
+    if(l !== 'ai' && l !== 'growth') l = 'ai';
+    root.setAttribute('data-lens', l);
+    document.querySelectorAll('.lens button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    if(write){ try{ history.replaceState(null, '', '#' + l); }catch(e){} }
+  }
+  setLens(location.hash === '#growth' ? 'growth' : 'ai', false);
+  window.addEventListener('hashchange', function(){ var x = location.hash.slice(1); if(x === 'ai' || x === 'growth') setLens(x, false); });
+  document.querySelectorAll('.lens button').forEach(function(b){ b.addEventListener('click', function(){ setLens(b.dataset.set, true); }); });
+
+  /* email */
+  var EMAIL = 'raj.mohitthakur@gmail.com';
+  [['copy-1','toast-1'],['copy-2','toast-2']].forEach(function(p){
+    var out = $(p[1]);
+    $(p[0]).addEventListener('click', function(){
+      function say(m){ out.textContent = m; setTimeout(function(){ out.textContent = ''; }, 2600); }
+      try{ navigator.clipboard.writeText(EMAIL).then(function(){ say('Copied'); }, function(){ say(EMAIL); }); }catch(e){ say(EMAIL); }
+    });
+  });
+
+  function toast(el, msg){ el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(function(){ el.classList.remove('show'); }, 2600); }
+  function pipe(id, idx){ document.querySelectorAll('#' + id + ' > div').forEach(function(d, i){ d.className = i < idx ? 'done' : (i === idx ? 'on' : ''); }); }
+
+  /* ---------- Magic Poster ---------- */
+  var POSTERS = [
+    {ask:'Diwali sale poster for my bakery', brief:'Warm festive palette, diyas, bold sale headline, bakery name at the bottom.', k:'Sharma Bakery', t:'Diwali Sweets Festival', s:'Flat 20% off on all mithai boxes', b:'Order now', bg:'radial-gradient(120% 80% at 20% 0%, #FFC857 0%, #E2552E 45%, #6B1631 100%)'},
+    {ask:'Grand opening poster for a yoga studio', brief:'Calm blues, airy layout, clear opening offer, studio name up top.', k:'Prana Yoga Studio', t:'Grand Opening', s:'Your first class is free this week', b:'Book a mat', bg:'linear-gradient(165deg, #6E8BFF 0%, #2038C8 50%, #0B1250 100%)'},
+    {ask:'Weekend deal poster for my phone repair shop', brief:'High-contrast greens, punchy price, shop name and timings.', k:'FixIt Mobile Care', t:'Weekend Fix-It Deal', s:'Screen repairs, same day', b:'Walk in today', bg:'linear-gradient(160deg, #2EBF85 0%, #12704C 55%, #0A3324 100%)'}
+  ];
+  var mpBody = $('mp-body'), mpMade = 0, mpBusy = false;
+  function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
+  function scrollEnd(b){ b.scrollTop = b.scrollHeight; }
+  async function makePoster(i){
+    if(mpBusy) return;
+    if(mpMade >= 1 && !$('mp-sheet').classList.contains('done')){ openSheet(); return; }
+    mpBusy = true;
+    var p = POSTERS[i];
+    var chips = $('mp-chips'); if(chips) chips.remove();
+    mpBody.appendChild(el('div','msg me', p.ask)); scrollEnd(mpBody);
+    pipe('mp-pipe', 0);
+    await wait(500);
+    var m1 = el('div','msg bot', 'Writing your brief… <br><span class="mt">Gemini 3.5 Flash</span>'); mpBody.appendChild(m1); scrollEnd(mpBody);
+    await wait(1000);
+    m1.innerHTML = '“' + p.brief + '”<br><span class="mt">Gemini 3.5 Flash</span>';
+    pipe('mp-pipe', 1);
+    var sh = el('div','shimmer'); mpBody.appendChild(sh); scrollEnd(mpBody);
+    await wait(1500);
+    sh.remove();
+    var po = el('div','poster', '<span class="pk">' + p.k + '</span><div style="display:grid;gap:6px"><span class="pt">' + p.t + '</span><span class="ps">' + p.s + '</span></div><span class="pb">' + p.b + '</span>');
+    po.style.background = p.bg; mpBody.appendChild(po);
+    var acts = el('div','acts');
+    [['like','♥ Like','Counted toward this prompt variant’s score.'],['dislike','✕ Dislike','Logged. It joins the eval set the next prompt must beat.'],['save','Save','Saved. Saves count as a quality signal.'],['share','Share','Shared. Shares count as a quality signal.']].forEach(function(a){
+      var b = el('button', null, a[1]); b.type = 'button';
+      b.addEventListener('click', function(){ b.classList.add('hit'); pipe('mp-pipe', 3); toast($('mp-toast'), a[2]); });
+      acts.appendChild(b);
+    });
+    mpBody.appendChild(acts);
+    pipe('mp-pipe', 2);
+    mpMade++;
+    $('mp-count').textContent = mpMade >= 1 ? 'Free poster used' : '1 free poster';
+    var again = el('div','chips');
+    POSTERS.forEach(function(q, j){ if(j !== i){ var b = el('button', null, 'Make another: ' + q.ask.split(' poster')[0].toLowerCase()); b.type = 'button'; b.addEventListener('click', function(){ again.remove(); makePoster(j); }); again.appendChild(b); } });
+    mpBody.appendChild(again);
+    scrollEnd(mpBody);
+    mpBusy = false;
+  }
+  function openSheet(){ $('mp-sheet').classList.add('open'); $('mp-scrim').classList.add('open'); }
+  function closeSheet(){ $('mp-sheet').classList.remove('open'); $('mp-scrim').classList.remove('open'); }
+  document.querySelectorAll('#mp-chips button').forEach(function(b){ b.addEventListener('click', function(){ makePoster(+b.dataset.i); }); });
+  $('mp-later').addEventListener('click', closeSheet);
+  $('mp-scrim').addEventListener('click', closeSheet);
+  $('mp-trial').addEventListener('click', function(){ $('mp-sheet').classList.add('done'); closeSheet(); $('mp-count').textContent = 'Pro trial'; toast($('mp-toast'), 'Trial started. That tap is the conversion the paywall test measured.'); });
+
+  /* ---------- Tota AI ---------- */
+  var ttMode = 'new', ttBusy = false, ttDown = false;
+  var LINES = [
+    ['Aaj Bengaluru ka mausam kaisa hai?', 'Aaj halki baarish ho sakti hai. Chhata saath rakhna, dost!'],
+    ['Mujhe koi accha gaana sunao', 'Chalo, ek purana Kishore Kumar classic lagati hoon. Volume badha lo!'],
+    ['I had a long day at work', 'Oh no, come sit with me. Kya hua aaj? Tell me everything.']
+  ], ttI = 0;
+  function setMode(m){ if(ttBusy) return; ttMode = m; $('tt-old').setAttribute('aria-pressed', String(m === 'old')); $('tt-new').setAttribute('aria-pressed', String(m === 'new')); $('tt-cap').textContent = m === 'new' ? 'Hold to speak' : 'Tap, speak, then wait'; $('tt-l0').textContent = m === 'new' ? 'Release' : 'Silence'; resetTT(); }
+  function resetTT(){ $('tt-timer').innerHTML = '0.0s<small>time to first word of the reply</small>'; document.querySelectorAll('#tt-steps span').forEach(function(s){ s.className = ''; }); pipe('tt-pipe', -1); }
+  $('tt-old').addEventListener('click', function(){ setMode('old'); });
+  $('tt-new').addEventListener('click', function(){ setMode('new'); });
+  var hold = $('tt-hold'), bird = $('tt-bird');
+  function startListen(e){ if(e) e.preventDefault(); if(ttBusy || ttDown) return; ttDown = true; hold.classList.add('down'); bird.className = 'bird listen'; resetTT(); $('tt-line').innerHTML = '<span class="u">Listening…</span>'; if(ttMode === 'old'){ ttDown = false; setTimeout(function(){ hold.classList.remove('down'); run(); }, 900); } }
+  function endListen(){ if(!ttDown) return; ttDown = false; hold.classList.remove('down'); run(); }
+  async function run(){
+    if(ttBusy) return; ttBusy = true;
+    var L = LINES[ttI++ % LINES.length];
+    $('tt-line').innerHTML = '<span class="u">“' + L[0] + '”</span>';
+    var plan = ttMode === 'new' ? [0.15, 0.55, 1.15, 0.85] : [1.9, 1.0, 1.75, 1.35];
+    var total = plan.reduce(function(a, b){ return a + b; }, 0);
+    var steps = document.querySelectorAll('#tt-steps span');
+    var t0 = performance.now();
+    var tick = setInterval(function(){ var s = Math.min((performance.now() - t0) / 1000, total); $('tt-timer').innerHTML = s.toFixed(1) + 's<small>' + (ttMode === 'new' ? 'hold to speak' : 'waiting for silence first') + '</small>'; }, 50);
+    bird.className = 'bird';
+    for(var i = 0; i < 4; i++){
+      steps[i].className = 'on'; if(i > 0) pipe('tt-pipe', i - 1);
+      await wait(plan[i] * 1000);
+      steps[i].className = 'done';
+    }
+    clearInterval(tick);
+    pipe('tt-pipe', 3);
+    $('tt-timer').innerHTML = total.toFixed(1) + 's<small>' + (ttMode === 'new' ? 'under 3 seconds' : 'about 6 seconds') + '</small>';
+    bird.className = 'bird talk';
+    $('tt-line').innerHTML = '<span class="u">“' + L[0] + '”</span><span class="r">' + L[1] + '</span>';
+    await wait(1800); bird.className = 'bird';
+    ttBusy = false;
+  }
+  hold.addEventListener('pointerdown', startListen);
+  hold.addEventListener('pointerup', endListen);
+  hold.addEventListener('pointerleave', endListen);
+  hold.addEventListener('keydown', function(e){ if((e.key === ' ' || e.key === 'Enter') && !e.repeat){ startListen(e); } });
+  hold.addEventListener('keyup', function(e){ if(e.key === ' ' || e.key === 'Enter'){ endListen(); } });
+
+  /* ---------- sEMI ---------- */
+  var se = {step:0, months:3}, PRICE = 1499;
+  function mo(n){ return n + (n === 1 ? ' month' : ' months'); }
+  function inr(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); }
+  function seRender(){
+    var b = $('se-body'), f = $('se-foot'), s = se.step;
+    $('se-step').textContent = s < 6 ? 'Step ' + (s + 1) + ' of 6' : 'Done';
+    document.querySelectorAll('#se-prog span').forEach(function(x, i){ x.className = i < s ? 'done' : (i === s ? 'on' : ''); });
+    var pipeIdx = [0,1,1,2,3,4,5][s]; pipe('se-pipe', pipeIdx);
+    f.innerHTML = ''; b.innerHTML = '';
+    function next(label, fn){ var x = el('button','pbtn', label); x.type = 'button'; x.addEventListener('click', fn || function(){ se.step++; seRender(); }); f.appendChild(x); return x; }
+    if(s === 0){
+      b.innerHTML = '<div class="card2"><div class="prod"><div class="img"></div><div><b>Analogue minimalist watch</b><div class="mut">Free delivery in 2 days</div><div class="big2">' + inr(PRICE) + '</div></div></div></div><span class="mut">Choose your EMI plan</span>';
+      var plans = el('div','plans');
+      [1,2,3].forEach(function(m){ var x = el('button', null, '<b>' + inr(PRICE / m) + '</b><span class="mut">' + (m === 1 ? 'Pay in full' : '× ' + m + ' months') + '</span>'); x.type = 'button'; x.setAttribute('aria-pressed', String(se.months === m)); x.addEventListener('click', function(){ se.months = m; seRender(); }); plans.appendChild(x); });
+      b.appendChild(plans);
+      b.appendChild(el('span','mut','Illustrative plan amounts.'));
+      next('Buy now on EMI');
+    } else if(s === 1){
+      b.innerHTML = '<b style="font-size:15px">Unlock EMI</b><span class="mut">One-time check. Takes under a minute.</span>' +
+        '<div class="fld"><label for="se-pan">PAN</label><input id="se-pan" value="ABCDE1234F" readonly></div>' +
+        '<div class="fld"><label for="se-dob">Date of birth</label><input id="se-dob" value="12 / 08 / 1996" readonly></div>' +
+        '<div class="fld"><label for="se-pin">Pincode</label><input id="se-pin" value="560034" readonly></div>' +
+        '<span class="mut">Sample details for the prototype.</span>';
+      next('Check my eligibility');
+    } else if(s === 2){
+      b.innerHTML = '<div class="ctr"><div class="spin"></div><b>Checking your eligibility</b><span class="mut">With our lending partner</span></div>';
+      setTimeout(function(){ if(se.step === 2){ b.innerHTML = '<div class="ctr"><div class="ok">✓</div><b style="font-size:16px">You’re approved</b><span class="mut">Limit ₹2,000</span><span class="mut">EMI of ' + inr(PRICE / se.months) + ' for ' + mo(se.months) + '</span></div>'; next('Continue'); } }, 1600);
+    } else if(s === 3){
+      b.innerHTML = '<b style="font-size:15px">Loan agreement</b><div class="card2"><span class="mut">Amount</span><b>' + inr(PRICE) + '</b><span class="mut">Tenure</span><b>' + mo(se.months) + '</b><span class="mut">Monthly EMI</span><b>' + inr(PRICE / se.months) + '</b></div><span class="mut">You’ll sign with an Aadhaar OTP. No paperwork.</span>';
+      next('Sign with Aadhaar e-sign');
+    } else if(s === 4){
+      b.innerHTML = '<b style="font-size:15px">Set up AutoPay</b><span class="mut">EMIs are collected automatically from your UPI app each month.</span><div class="card2"><span class="mut">Approve in your UPI app</span><b>' + inr(PRICE / se.months) + ' / month</b></div>';
+      next('I’ve approved it');
+    } else if(s === 5){
+      b.innerHTML = '<div class="ctr"><div class="ok">✓</div><b style="font-size:16px">Order placed</b><span class="mut">Your watch arrives in 2 days</span></div><span class="mut" style="margin-top:8px">A month later…</span>' +
+        '<div class="notif"><div class="nh"><i></i>WhatsApp · sEMI</div><b style="font-size:12.5px">Your EMI of ' + inr(PRICE / se.months) + ' is due in 3 days</b><button class="pay" type="button" id="se-pay">Pay now</button></div>';
+      $('se-pay').addEventListener('click', function(){ se.step = 6; seRender(); });
+      next('Start over', function(){ se.step = 0; seRender(); }).classList.add('ghost');
+    } else {
+      b.innerHTML = '<div class="ctr"><div class="ok">✓</div><b style="font-size:16px">EMI paid on time</b><span class="mut">Reminders and a Pay Now step took recovery to 95%.</span></div>';
+      next('Start over', function(){ se.step = 0; seRender(); });
+    }
+  }
+  seRender();
+
+  /* ---------- Expert Teams ---------- */
+  var PL = [
+    ['A. Rao','BAT',10],['K. Mehta','BAT',9],['S. Iyer','BAT',8.5],['V. Nair','BAT',8],['R. Khan','WK',9],['P. Das','WK',8],
+    ['M. Singh','AR',9.5],['J. Paul','AR',8.5],['T. Bose','AR',8],['D. Roy','BOWL',9],['H. Gill','BOWL',8.5],['N. Shah','BOWL',8.5],
+    ['L. Sen','BOWL',8],['Y. Jain','BOWL',7.5],['G. Kaur','BAT',7.5],['F. Ali','AR',7]
+  ];
+  var EXPERT = [0,1,2,4,6,7,9,10,11,12,13];
+  var sel = new Set(), cap = -1, vc = -1;
+  function used(){ var c = 0; sel.forEach(function(i){ c += PL[i][2]; }); return c; }
+  function xtRender(){
+    var list = $('xt-list'); list.innerHTML = '';
+    PL.forEach(function(p, i){
+      var on = sel.has(i);
+      var row = el('div','pl' + (on ? ' sel' : ''), '<span class="av">' + p[0].split(' ')[1].slice(0,2).toUpperCase() + '</span><span class="nm">' + p[0] + (i === cap ? '<span class="cap">C</span>' : i === vc ? '<span class="cap">VC</span>' : '') + '<span>' + p[1] + '</span></span><span class="cr">' + p[2] + '</span>');
+      var add = el('button','add', on ? '✓' : '+'); add.type = 'button'; add.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + p[0]);
+      add.addEventListener('click', function(){
+        if(on){ sel.delete(i); if(i === cap) cap = -1; if(i === vc) vc = -1; }
+        else { if(sel.size >= 11){ toast($('xt-toast'), 'You already have 11 players.'); return; } if(used() + p[2] > 100){ toast($('xt-toast'), 'Not enough credits for ' + p[0] + '.'); return; } sel.add(i); }
+        if(!on && sel.size === 6 && cap < 0) toast($('xt-toast'), 'Six picked, five to go. This is where most people stalled.');
+        xtRender();
+      });
+      row.appendChild(add); list.appendChild(row);
+    });
+    $('xt-n').textContent = sel.size + '/11';
+    $('xt-c').textContent = (100 - used()).toFixed(1).replace('.0','');
+    var j = $('xt-join'); j.disabled = sel.size !== 11; j.textContent = sel.size === 11 ? 'Save team and join contest' : 'Pick ' + (11 - sel.size) + ' more player' + (11 - sel.size === 1 ? '' : 's');
+  }
+  $('xt-expert').addEventListener('click', function(){ sel = new Set(EXPERT); cap = 6; vc = 0; xtRender(); toast($('xt-toast'), 'Expert lineup loaded. Swap anyone you like, then join.'); });
+  $('xt-join').addEventListener('click', function(){ toast($('xt-toast'), 'Team saved. You’re in the contest.'); });
+  xtRender();
+})();
+</script>
+
+</body>
+</html>
