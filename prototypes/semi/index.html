@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>sEMI prototype · Mohit Raj</title>
-<meta name="description" content="Clickable prototype of sEMI, a shop-on-EMI app: browse, pick an EMI plan, KYC at checkout, credit check, eSign, UPI AutoPay.">
+<meta name="description" content="Clickable prototype of sEMI, a shop-on-EMI app: 3-month EMIs with the first EMI paid at order, KYC, credit check, Aadhaar eSign and UPI AutoPay.">
 <meta property="og:title" content="sEMI prototype · Mohit Raj">
-<meta property="og:description" content="Shop on EMI, end to end: EMI plan, KYC at checkout, credit check, eSign and UPI AutoPay.">
+<meta property="og:description" content="Shop on EMI, end to end: pay-first checkout, KYC, credit check, eSign and UPI AutoPay.">
 <meta property="og:image" content="https://mr4121.github.io/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,28 +15,30 @@
 <style>
 .screen{--a-bg:#0A231C;--a-ink:#EEF5F1;--a-sheet:#11322A;--mut:#9DB5AB;--card:#0F2E25;--line:rgba(255,255,255,.09);--mint:#6BE3B4;--mint-ink:#062019;
   background:radial-gradient(120% 60% at 50% 0%,#11392D 0%,#0A231C 55%,#081B16 100%);font-family:"Geist",system-ui,sans-serif;font-size:14px}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
-.serif em{color:var(--mint)}
+em.m{font-family:"Instrument Serif",Georgia,serif;color:var(--mint)}
 .pad{padding:12px 18px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 6px}
 .hi small{display:block;color:var(--mut);font-size:12px}
 .hi b{font:400 24px "Instrument Serif",serif}
-.av{width:36px;height:36px;border-radius:50%;background:#164536;color:var(--mint);display:grid;place-items:center;font-weight:600;border:1px solid var(--line)}
-.limit{margin:8px 18px 4px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#123F32,#0D2F26);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.limit small{color:var(--mut);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-.limit strong{display:block;font:400 26px "Instrument Serif",serif;margin-top:2px}
-.bar{height:5px;border-radius:5px;background:rgba(255,255,255,.1);margin-top:8px;width:150px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--mint);border-radius:5px;transition:width .6s}
+.tr{display:flex;gap:10px;align-items:center}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.ib svg{width:18px;height:18px}
+.ib i{position:absolute;right:-4px;top:-4px;min-width:16px;height:16px;border-radius:8px;background:var(--mint);color:var(--mint-ink);font:700 10px/16px "Geist";font-style:normal;text-align:center;padding:0 4px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--mint);color:var(--mint-ink);display:grid;place-items:center;font-weight:700}
+.search{margin:8px 18px 2px;display:flex;gap:10px;align-items:center;border:1px solid rgba(107,227,180,.25);border-radius:14px;padding:11px 14px;color:var(--mut);font-size:13.5px;background:rgba(255,255,255,.03)}
 .h2{font:400 21px "Instrument Serif",serif;margin:16px 18px 10px}
 .cats{display:flex;gap:14px;padding:0 18px}
-.cat{display:grid;justify-items:center;gap:6px;font-size:11px;color:var(--mut)}
-.cat img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #164536}
+.cat{display:grid;justify-items:center;gap:6px;font-size:11px;color:var(--a-ink)}
+.cat img,.cat span.e{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85);background:#fff;display:grid;place-items:center;font-size:26px}
 .chips{display:flex;gap:8px;padding:0 18px 12px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--a-ink)}
+.chip{border:1px solid rgba(107,227,180,.3);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--a-ink)}
 .chip.on{border-color:var(--mint);color:var(--mint);background:rgba(107,227,180,.08)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px 90px}
-.card{border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden;text-align:left}
+.card{border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden;text-align:left;position:relative}
+.card .im{position:relative;background:#fff}
 .card img{width:100%;aspect-ratio:126/160;object-fit:cover;display:block}
+.card .rc{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);color:#1B2A22;font-size:10px;font-weight:600;border-radius:6px;padding:2px 6px}
+.card .rc b{color:#16794F}
 .card .m{padding:8px 10px 10px;display:grid;gap:2px}
 .brand{font-size:10.5px;color:var(--mut)}
 .name{font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -44,54 +46,105 @@
 .pr s{color:var(--mut);font-weight:400;font-size:11px;margin-left:4px}
 .off{color:var(--mint);font-size:11px;font-weight:600}
 .emi{font-size:10.5px;color:var(--mut)}
-.tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 10px 22px;background:rgba(8,27,22,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 10px 22px;background:rgba(8,27,22,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px);z-index:5}
 .tabs button{display:grid;justify-items:center;gap:3px;font-size:10.5px;color:var(--mut);padding:6px 0;border-radius:12px}
 .tabs button.on{color:var(--mint);background:rgba(107,227,180,.1)}
 .tabs svg{width:20px;height:20px}
-.back{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:18px}
+.back{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
 .hero{background:#fff;height:250px;display:grid;place-items:center;position:relative}
 .hero img{max-width:92%;max-height:96%;object-fit:contain}
-.hero .back{position:absolute;left:14px;top:12px;background:#0B231C;color:#fff}
+.hero .back{position:absolute;left:14px;top:12px;background:#0B231C;color:#fff;border:0}
+.hero .hr{position:absolute;right:14px;top:12px;display:flex;gap:8px}
+.hero .hr span{width:34px;height:34px;border-radius:10px;background:#0B231C;color:#fff;display:grid;place-items:center;position:relative}
+.hero .hr span svg{width:17px;height:17px}
+.hero .hr i{position:absolute;right:-4px;top:-4px;min-width:15px;height:15px;border-radius:8px;background:var(--mint);color:var(--mint-ink);font:700 9px/15px "Geist";font-style:normal;text-align:center}
+.dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.dots i{width:5px;height:5px;border-radius:3px;background:#C8C8C8}.dots i:first-child{width:14px;background:#0B231C}
 .ptitle{font:400 22px/1.2 "Instrument Serif",serif;margin-top:4px}
-.big{font-size:26px;font-weight:600;margin-top:10px}
-.big s{font-size:13px;color:var(--mut);font-weight:400;margin-left:6px}
-.big span{font-size:13px;color:var(--mint);margin-left:6px}
-.dur{margin:16px 0 0;padding:14px;border-radius:18px;border:1px solid rgba(107,227,180,.35);background:rgba(16,50,40,.7)}
-.dur h4{font-weight:500;font-size:14px;margin-bottom:10px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.plan{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:left;display:grid;gap:2px;position:relative}
-.plan b{font-weight:500;font-size:13px}
-.plan strong{font-size:18px;font-weight:600}
-.plan strong small{font-size:11px;font-weight:400;color:var(--mut)}
-.plan span{font-size:11px;color:var(--mut)}
-.plan.on{border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}
-.plan.on b{color:var(--mint)}
-.plan.on::after{content:"✓";position:absolute;right:8px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--mint);color:var(--mint-ink);font-size:10px;display:grid;place-items:center;font-weight:700}
-.split{font-size:12px;color:var(--mut);margin-top:10px}
-.foot{position:absolute;left:0;right:0;bottom:0;padding:12px 18px 26px;background:rgba(8,27,22,.96);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}
+.big{display:flex;align-items:baseline;gap:6px;margin-top:12px}
+.big strong{font-size:36px;font-weight:600;color:var(--mint);letter-spacing:-.02em}
+.big span{color:var(--mint);font-weight:600;font-size:15px}
+.big small{color:var(--a-ink);font-size:13px}
+.tot{font-size:12.5px;margin-top:2px}
+.tot s{color:var(--mut);margin:0 6px}
+.tot b{color:var(--mint)}
+.lbl{font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin:16px 0 8px}
+.lbl b{color:var(--a-ink);letter-spacing:0;text-transform:none;font-weight:600}
+.sw{display:flex;gap:10px}
+.sw i{width:34px;height:34px;border-radius:50%;border:2px solid transparent;display:block;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25);cursor:pointer}
+.sw i.on{border-color:var(--mint)}
+.sizes{display:flex;gap:8px}
+.sizes button{border:1px solid rgba(107,227,180,.35);border-radius:10px;padding:6px 12px;font-size:12.5px}
+.sizes button.on{background:var(--mint);color:var(--mint-ink);border-color:var(--mint)}
+.dur{padding:14px;border-radius:16px;border:1.5px solid var(--mint);background:rgba(16,50,40,.7);display:flex;align-items:center;justify-content:space-between}
+.dur b{display:block;color:var(--mint);font-weight:600;font-size:13px}
+.dur strong{font-size:20px;font-weight:600}
+.dur strong small{font-size:12px;color:var(--mut);font-weight:400}
+.dur .ck{width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--mint-ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+.split{font-size:12px;color:var(--mut);margin-top:8px}
+.pin{display:flex;gap:8px;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;align-items:center}
+.pin input{flex:1;background:none;border:0;outline:none;font-size:13.5px;color:var(--a-ink)}
+.pin button{background:rgba(107,227,180,.15);color:var(--mint);border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:600}
+.bul{display:grid;gap:4px;font-size:12.5px;color:var(--a-ink)}
+.bul div::before{content:"•";color:var(--mint);margin-right:8px}
+.spec{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:12.5px}
+.spec span{color:var(--mut)}
+.rat{display:flex;gap:16px;align-items:center}
+.rat strong{font:400 40px "Instrument Serif",serif;line-height:1}
+.rat small{display:block;font-size:11px;color:var(--mut)}
+.bars{flex:1;display:grid;gap:4px}
+.bars div{display:flex;gap:6px;align-items:center;font-size:10px;color:var(--mut)}
+.bars div i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;display:block}
+.bars div i b{display:block;height:100%;background:var(--mint)}
+.rev{border-top:1px solid var(--line);padding:10px 0;font-size:12.5px}
+.rev .st{display:inline-block;background:var(--mint);color:var(--mint-ink);border-radius:5px;padding:1px 6px;font-size:10.5px;font-weight:700;margin-right:6px}
+.rev small{display:block;color:var(--mut);font-size:10.5px;margin-top:3px}
+.foot{position:absolute;left:0;right:0;bottom:0;padding:12px 18px 26px;background:#081B16;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:5}
 .foot small{display:block;color:var(--mut);font-size:11px}
-.foot b{font-size:16px}
+.foot b{font:400 21px "Instrument Serif",serif}
+.foot .cartb{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--mint);display:grid;place-items:center;color:var(--mint)}
+.foot .cartb svg{width:20px;height:20px}
 .cta{background:var(--mint);color:var(--mint-ink);font-weight:600;border-radius:14px;padding:13px 22px;font-size:14.5px;box-shadow:0 6px 20px rgba(107,227,180,.25);text-align:center}
 .cta.full{width:100%}
 .cta:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 .ghost{border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:500;text-align:center}
 .hd{display:flex;align-items:center;gap:12px;padding:8px 18px 6px}
 .hd h3{font:400 22px "Instrument Serif",serif}
-.box{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;margin:10px 18px}
-.box .lbl{font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
-.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px}
+.box{border:1px solid rgba(107,227,180,.18);background:var(--card);border-radius:16px;padding:14px;margin:10px 18px}
+.box .lb{font-size:11px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}
 .row span{color:var(--mut)}
-.row.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:600}
+.row.tot2{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:600}
+.row.tot2 span{color:var(--a-ink)}
 .mini{display:flex;gap:12px;align-items:center}
-.mini img{width:54px;height:54px;border-radius:10px;object-fit:contain;background:#fff}
+.mini img{width:60px;height:60px;border-radius:10px;object-fit:contain;background:#fff}
+.htag{font-size:10.5px;background:rgba(107,227,180,.15);color:var(--mint);border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:600}
+.plan{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--mint);border-radius:16px;padding:12px 14px;margin:0 18px;background:rgba(16,50,40,.7)}
+.plan b{color:var(--mint);font:400 17px "Instrument Serif",serif}
+.plan small{display:block;color:var(--mut);font-size:12px}
+.plan .pill{background:var(--mint);color:var(--mint-ink);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600}
+.paynow{margin:10px 18px;border:1.5px solid var(--mint);border-radius:18px;padding:14px;background:linear-gradient(160deg,rgba(28,84,66,.9),rgba(14,46,37,.9));box-shadow:0 0 24px rgba(107,227,180,.12)}
+.paynow .k{font-size:11px;letter-spacing:.1em;color:var(--mint);font-weight:700;text-transform:uppercase}
+.paynow .r{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
+.paynow .r strong{font-size:30px;font-weight:600;line-height:1}
+.paynow .r em{display:block;font-style:normal;color:var(--mint);font-size:12.5px;font-weight:600;margin-top:2px}
+.paynow .r .later{text-align:right;font-size:11.5px;color:var(--mut)}
+.paynow .r .later b{display:block;color:var(--a-ink);font-size:15px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.seg3 i{height:5px;border-radius:3px;background:rgba(107,227,180,.35);display:block}
+.seg3 i.on{background:var(--mint)}
+.seg3l{display:flex;justify-content:space-between;font-size:11px;margin-top:4px}
+.seg3l span:first-child{color:var(--mint);font-weight:600}
+.paynow p{font-size:11.5px;color:var(--mut);margin-top:8px;line-height:1.45}
+.below{font-size:11.5px;color:var(--mut);text-align:center;margin-top:8px}
 .field{display:grid;gap:5px;margin-bottom:12px}
 .field label{font-size:11.5px;color:var(--mut)}
-.field input{background:#0C2921;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;outline:none;letter-spacing:.02em}
+.field input{background:#0C2921;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;outline:none;letter-spacing:.02em;color:var(--a-ink)}
 .field input:focus{border-color:var(--mint)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mut);line-height:1.45;margin:4px 0 12px;text-align:left}
 .chk i{flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--mut);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--mint-ink);margin-top:1px}
 .chk.on i{background:var(--mint);border-color:var(--mint)}
-.lock{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--mut);margin:0 18px}
+.lock{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--mut)}
 .center{flex:1;display:grid;place-items:center;text-align:center;padding:0 28px}
 .ring{width:92px;height:92px;border-radius:50%;border:3px solid rgba(107,227,180,.18);border-top-color:var(--mint);animation:spin 1s linear infinite;margin:0 auto 22px}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -103,11 +156,16 @@
 .badge{width:84px;height:84px;border-radius:50%;background:var(--mint);color:var(--mint-ink);display:grid;place-items:center;font-size:40px;margin:0 auto 18px;box-shadow:0 0 0 12px rgba(107,227,180,.12),0 0 0 26px rgba(107,227,180,.05)}
 .t-big{font:400 32px/1.1 "Instrument Serif",serif}
 .t-sub{color:var(--mut);margin-top:8px;line-height:1.5}
-.sched{display:grid;gap:0}
-.sched>div{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:8px 0;font-size:13px}
+.sched{display:grid}
+.sched>div{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:7px 0;font-size:13px}
 .sched>div i{width:10px;height:10px;border-radius:50%;border:2px solid var(--mint);justify-self:center}
-.sched>div.first i{background:var(--mint)}
-.sched>div span{color:var(--mut);font-size:12px}
+.sched>div.paid i{background:var(--mint)}
+.sched>div small{display:block;color:var(--mut);font-size:11.5px}
+.sched>div em{display:block;font-style:normal;font-size:11px;color:var(--mut);text-align:right}
+.sched>div.paid em{color:var(--mint)}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 6px}
+.prog i{height:5px;border-radius:3px;background:rgba(107,227,180,.25);display:block}
+.prog i.on{background:var(--mint)}
 .otp{display:flex;gap:8px;justify-content:center;margin:16px 0 18px}
 .otp b{width:42px;height:50px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;font-weight:600;background:#0C2921;transition:border-color .2s}
 .otp b.f{border-color:var(--mint)}
@@ -116,12 +174,25 @@
 .upi .lg{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff}
 .upi.on{border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}
 .upi small{display:block;color:var(--mut);font-size:11px}
-.prof-limit{margin:14px 18px;padding:18px;border-radius:20px;border:1px solid rgba(107,227,180,.3);background:linear-gradient(135deg,#123F32,#0D2F26)}
-.prof-limit small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.prof-limit strong{font:600 34px "Geist",sans-serif;display:block;margin-top:8px}
-.prof-limit strong span{font:400 14px "Geist",sans-serif;color:var(--mut);margin-left:6px}
-.prof-limit .bar{width:100%;height:7px;margin-top:14px}
-.sample{font-size:10.5px;color:var(--mut);text-align:center;margin-top:8px}
+.prof{display:flex;gap:12px;align-items:center}
+.prof .av{width:46px;height:46px;font-size:18px}
+.prof b{display:block;font-size:15px}
+.prof small{color:var(--mut);font-size:12px}
+.kyc{display:inline-block;margin-top:4px;background:rgba(107,227,180,.15);color:var(--mint);border-radius:6px;padding:1px 7px;font-size:10.5px;font-weight:600}
+.lim{margin:10px 18px;padding:18px;border-radius:20px;border:1px solid rgba(107,227,180,.3);background:linear-gradient(135deg,#123F32,#0D2F26)}
+.lim small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.lim strong{font:600 32px "Geist",sans-serif;display:block;margin-top:6px}
+.lim strong span{font:400 13px "Geist",sans-serif;color:var(--mut);margin-left:6px}
+.lim .bar{height:7px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:12px}
+.lim .bar i{display:block;height:100%;background:var(--mint);transition:width .6s}
+.menu .row{padding:11px 0;border-bottom:1px solid var(--line)}
+.menu .row:last-child{border:0}
+.otabs{display:flex;gap:8px;padding:4px 18px 10px}
+.otabs button{flex:1;border-radius:10px;padding:8px;font-size:12.5px;border:1px solid var(--line)}
+.otabs button.on{background:var(--mint);color:var(--mint-ink);border-color:var(--mint);font-weight:600}
+.empty{color:var(--mut);text-align:center;padding:40px 20px;font-size:13px}
+.st2{display:inline-block;font-size:10.5px;font-weight:600;border-radius:6px;padding:1px 7px;background:rgba(107,227,180,.15);color:var(--mint)}
+.sample{font-size:10.5px;color:var(--mut);text-align:center;margin-top:8px;padding:0 18px}
 .realv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .vtag{position:absolute;left:14px;top:52px;z-index:3;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
 .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;display:grid;place-items:center;z-index:3}
@@ -139,90 +210,98 @@
     <div>
       <span class="kick">Clickable prototype · Fintech 0→1</span>
       <h1>sEMI</h1>
-      <p class="lede">Shop on EMI for first-time credit users. Products up to ₹2,000, paid over 1 to 3 months at 0% interest. Tap through one full purchase.</p>
+      <p class="lede">Shop on EMI for first-time credit users. Products up to ₹2,000 on a 3-month EMI at 0% interest, with the first EMI paid at order. Tap through one full purchase.</p>
     </div>
     <div class="note"><h2 id="note-h"></h2><p id="note-p"></p><span class="stat" id="note-stat" hidden></span></div>
     <ol class="steps" id="steps"></ol>
-    <div class="prow"><button class="pbtn" id="restart" type="button">Restart</button><button class="pbtn" type="button" id="watch">▶ Real app video</button><a class="pbtn" href="https://play.google.com/store/apps/details?id=com.semi.emi.onlineshopping.android" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" id="store">Real app ↗</a></div>
+    <div class="prow"><button class="pbtn" id="restart" type="button">Restart</button><button class="pbtn" type="button" id="watch">▶ Real app video</button><a class="pbtn" href="https://play.google.com/store/apps/details?id=com.semi.emi.onlineshopping.android" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Real app ↗</a></div>
     <p class="fine">Prototype I built to show the shipped flow. Sample data only: nothing you type is sent anywhere. Numbers in the notes are from the live product.</p>
   </aside>
 
   <div class="device"><div class="screen" id="app">
     <div class="sbar"><span>12:30</span><i><s></s><b></b></i></div>
 
-    <!-- 1. Home -->
+    <!-- Home -->
     <section class="scr" id="s-home">
       <div class="scroll">
-        <div class="top"><div class="hi"><small>Good evening</small><b>Hello, Priya</b></div><div class="av">P</div></div>
-        <button class="limit" type="button" data-go="profile" style="width:calc(100% - 36px);text-align:left">
-          <div><small>Your EMI limit</small><strong id="h-limit">₹2,000</strong><div class="bar"><i id="h-bar" style="width:100%"></i></div></div>
-          <span style="color:var(--mint);font-size:12px">0% interest →</span>
-        </button>
-        <h3 class="h2">Shop by <em class="serif" style="color:var(--mint)">category</em></h3>
+        <div class="top">
+          <div class="hi"><small id="greet">Good evening</small><b>Priya</b></div>
+          <div class="tr"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg><i>2</i></span><button class="av" type="button" data-go="profile" aria-label="Profile">P</button></div>
+        </div>
+        <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search men shirt</div>
+        <h3 class="h2">Shop by <em class="m">category</em></h3>
         <div class="cats">
           <div class="cat"><img src="c_fashion.jpg" alt="">Fashion</div>
           <div class="cat"><img src="c_toys.jpg" alt="">Toys</div>
           <div class="cat"><img src="c_auto.jpg" alt="">Automotive</div>
-          <div class="cat"><img src="c_home.jpg" alt="">Home</div>
+          <div class="cat"><span class="e">🐾</span>Pet Supplies</div>
         </div>
-        <h3 class="h2">For <em class="serif" style="color:var(--mint)">you</em></h3>
+        <h3 class="h2">For <em class="m">you</em></h3>
         <div class="chips"><button class="chip" type="button">Men</button><button class="chip on" type="button">Women</button><button class="chip" type="button">Kids</button></div>
         <div class="grid" id="grid"></div>
       </div>
-      <nav class="tabs">
-        <button class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-        <button type="button" data-toast="Shop tab is not part of this prototype"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Shop</button>
-        <button type="button" data-go="done-orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Orders</button>
-        <button type="button" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
-      </nav>
+      <nav class="tabs" data-tabs="home"></nav>
     </section>
 
-    <!-- 2. Product -->
+    <!-- Product -->
     <section class="scr" id="s-product">
-      <div class="scroll" style="padding-bottom:100px">
-        <div class="hero"><button class="back" type="button" data-go="home" aria-label="Back">‹</button><img id="pd-img" alt=""></div>
+      <div class="scroll" style="padding-bottom:110px">
+        <div class="hero"><button class="back" type="button" data-go="home" aria-label="Back">‹</button><div class="hr"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg><i>2</i></span><span>♡</span></div><img id="pd-img" alt=""><div class="dots"><i></i><i></i><i></i><i></i></div></div>
         <div class="pad">
           <div class="brand" id="pd-brand" style="text-transform:uppercase;letter-spacing:.06em"></div>
           <div class="ptitle" id="pd-name"></div>
-          <div class="emi" id="pd-rate" style="margin-top:6px">★ 4.1 · 12,480 ratings</div>
-          <div class="big" id="pd-price"></div>
-          <div class="dur">
-            <h4>EMI duration</h4>
-            <div class="plans" id="plans"></div>
-            <div class="split" id="split"></div>
+          <div class="emi" id="pd-rate" style="margin-top:6px"></div>
+          <div class="big"><strong id="pd-mo"></strong><span>/month</span><small>for 3 months</small></div>
+          <div class="tot" id="pd-tot"></div>
+          <div class="lbl">Color: <b id="pd-col"></b></div>
+          <div class="sw" id="pd-sw"></div>
+          <div id="pd-sizes-w"><div class="lbl">Size</div><div class="sizes" id="pd-sizes"></div></div>
+          <div class="lbl">EMI duration</div>
+          <div class="dur"><div><b>3 months</b><strong id="pd-dur"></strong></div><span class="ck">✓</span></div>
+          <div class="split" id="pd-split"></div>
+          <div class="lbl">Check delivery</div>
+          <div class="pin"><input id="pin" placeholder="Enter 6-digit pincode" inputmode="numeric" maxlength="6" aria-label="Pincode"><button type="button" id="pin-go">Check</button></div>
+          <div class="lbl">Highlights</div>
+          <div class="bul" id="pd-hl"></div>
+          <div class="lbl">Specifications</div>
+          <div class="spec" id="pd-spec"></div>
+          <div class="lbl">Ratings &amp; reviews</div>
+          <div class="rat"><div><strong id="pd-r"></strong><small id="pd-rn"></small></div><div class="bars"><div>5★<i><b style="width:68%"></b></i></div><div>4★<i><b style="width:18%"></b></i></div><div>3★<i><b style="width:7%"></b></i></div><div>2★<i><b style="width:3%"></b></i></div><div>1★<i><b style="width:4%"></b></i></div></div></div>
+          <div style="margin-top:10px">
+            <div class="rev"><span class="st">5★</span><b>Wonderful</b><br>Good quality for the price.<small>Verified buyer</small></div>
+            <div class="rev"><span class="st">4★</span><b>Nice product</b><br>Looks the same as the photos.<small>Verified buyer</small></div>
+            <div class="rev"><span class="st">5★</span><b>Excellent</b><br>Paying monthly made it easy.<small>Verified buyer</small></div>
           </div>
         </div>
       </div>
-      <div class="foot"><div><b id="ft-mo"></b><small id="ft-tot"></small></div><button class="cta" type="button" data-go="address">Buy Now</button></div>
+      <div class="foot"><div><b id="ft-mo"></b><small id="ft-tot"></small></div><div style="display:flex;gap:8px"><button class="cartb" type="button" data-toast="Added to cart" aria-label="Add to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg></button><button class="cta" type="button" id="buy">Buy Now</button></div></div>
     </section>
 
-    <!-- 3. Address -->
-    <section class="scr" id="s-address">
-      <div class="hd"><button class="back" type="button" data-go="product" aria-label="Back">‹</button><h3>Checkout</h3></div>
-      <div class="scroll" style="padding-bottom:100px">
-        <div class="box"><div class="mini"><img id="ad-img" alt=""><div><div class="name" id="ad-name" style="white-space:normal"></div><div class="emi" id="ad-plan"></div></div></div></div>
+    <!-- Buy Now (pay-first checkout) -->
+    <section class="scr" id="s-buy">
+      <div class="hd"><button class="back" type="button" data-go="product" aria-label="Back">‹</button><h3>Buy Now</h3></div>
+      <div class="scroll" style="padding-bottom:130px">
+        <div class="box"><div class="mini"><img id="b-img" alt=""><div><div class="name" id="b-name" style="white-space:normal;font-weight:600"></div><div class="emi" id="b-var" style="text-transform:uppercase;margin-top:2px"></div><div class="pr" id="b-pr" style="margin-top:4px"></div></div></div></div>
+        <div class="lbl" style="margin:16px 18px 6px">Deliver to</div>
+        <div class="box" style="margin-top:0"><div style="display:flex;justify-content:space-between"><b>Priya Sharma<span class="htag">Home</span></b><button type="button" style="color:var(--mint);font-size:12.5px;font-weight:600" data-toast="Address editing is skipped in this prototype">Change</button></div><div class="emi" style="font-size:12.5px;margin-top:4px;line-height:1.5">Flat 12, 4th Cross, HSR Layout, Bengaluru, Karnataka 560102</div></div>
+        <div class="lbl" style="margin:16px 18px 8px">Your EMI plan</div>
+        <div class="plan"><div><b>3 monthly EMIs</b><small id="b-plan"></small></div><span class="pill">0% interest</span></div>
+        <div class="paynow" id="b-pay"></div>
         <div class="box">
-          <div class="lbl">Deliver to</div>
-          <div style="font-weight:500">Priya Sharma</div>
-          <div class="emi" style="font-size:12.5px;margin-top:4px;line-height:1.5">Flat 12, 4th Cross, HSR Layout<br>Bengaluru, Karnataka 560102</div>
-          <button type="button" style="color:var(--mint);font-size:12.5px;margin-top:8px" data-toast="Address editing is skipped in this prototype">Change</button>
-        </div>
-        <div class="box">
-          <div class="lbl">You pay</div>
-          <div class="row"><span>Today</span><b>₹0</b></div>
-          <div class="row"><span id="ad-each"></span><b id="ad-mo"></b></div>
-          <div class="row"><span>Interest</span><b style="color:var(--mint)">0%</b></div>
-          <div class="row tot"><span style="color:inherit">Total</span><b id="ad-tot"></b></div>
+          <div class="row"><span style="color:var(--a-ink)">Price (1 item)</span><b id="b-mrp"></b></div>
+          <div class="row"><span style="color:var(--a-ink)">You save</span><b id="b-save" style="color:var(--mint)"></b></div>
+          <div id="b-rows" style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px"></div>
+          <div class="row tot2"><span>Total</span><b id="b-tot"></b></div>
         </div>
       </div>
-      <div class="foot"><div><b>₹0 today</b><small>EMI starts next month</small></div><button class="cta" type="button" data-go="kyc">Continue</button></div>
+      <div class="foot" style="flex-direction:column;align-items:stretch;gap:6px"><button class="cta full" type="button" id="b-go"></button><div class="below" id="b-below" style="margin:0"></div></div>
     </section>
 
-    <!-- 4. KYC -->
+    <!-- KYC -->
     <section class="scr" id="s-kyc">
-      <div class="hd"><button class="back" type="button" data-go="address" aria-label="Back">‹</button><h3>Unlock <em class="serif" style="color:var(--mint)">EMI</em></h3></div>
+      <div class="hd"><button class="back" type="button" data-go="buy" aria-label="Back">‹</button><h3>Unlock <em class="m">EMI</em></h3></div>
       <div class="scroll" style="padding:4px 18px 110px">
-        <p class="emi" style="font-size:13px;line-height:1.5;margin-bottom:14px">One-time check. Takes about 30 seconds and does not affect your credit score.</p>
+        <p class="emi" style="font-size:13px;line-height:1.5;margin-bottom:14px">One-time check before your first EMI order. Takes about 30 seconds.</p>
         <div class="field"><label for="k-dob">Date of birth</label><input id="k-dob" value="14 / 08 / 1998" inputmode="numeric"></div>
         <div class="field"><label for="k-pan">PAN</label><input id="k-pan" value="ABCPS1234K" style="text-transform:uppercase"></div>
         <div class="field"><label for="k-pin">Pincode</label><input id="k-pin" value="560102" inputmode="numeric"></div>
@@ -233,50 +312,41 @@
       <div class="foot"><button class="cta full" type="button" id="k-go">Check my eligibility</button></div>
     </section>
 
-    <!-- 5. Credit check -->
+    <!-- Credit check -->
     <section class="scr" id="s-check">
       <div class="center"><div>
         <div class="ring"></div>
-        <div class="t-big">Checking your <em class="serif" style="color:var(--mint)">eligibility</em></div>
-        <div class="checks" id="checks">
-          <div><i>✓</i>Verifying PAN</div>
-          <div><i>✓</i>Fetching credit report</div>
-          <div><i>✓</i>Setting your EMI limit</div>
-        </div>
+        <div class="t-big">Checking your <em class="m">eligibility</em></div>
+        <div class="checks" id="checks"><div><i>✓</i>Verifying PAN</div><div><i>✓</i>Fetching credit report</div><div><i>✓</i>Setting your EMI limit</div></div>
       </div></div>
     </section>
 
-    <!-- 6. Approved -->
+    <!-- Approved -->
     <section class="scr" id="s-approved">
       <div class="center"><div style="width:100%">
         <div class="badge">✓</div>
-        <div class="t-big">You're <em class="serif" style="color:var(--mint)">approved</em></div>
-        <p class="t-sub">Your EMI limit is ₹2,000. Use it again after you pay this order back.</p>
+        <div class="t-big">You're <em class="m">approved</em></div>
+        <p class="t-sub">Your EMI limit is ₹2,000. Each EMI you pay adds back to it.</p>
         <div class="box" style="margin:22px 0 0;text-align:left">
           <div class="row"><span>EMI limit</span><b>₹2,000</b></div>
           <div class="row"><span>This order</span><b id="ap-ord"></b></div>
-          <div class="row tot"><span style="color:inherit">Left to use</span><b id="ap-left" style="color:var(--mint)"></b></div>
+          <div class="row tot2"><span>Left after this order</span><b id="ap-left" style="color:var(--mint)"></b></div>
         </div>
       </div></div>
       <div class="foot"><button class="cta full" type="button" data-go="agree">Continue</button></div>
     </section>
 
-    <!-- 7. Agreement + eSign -->
+    <!-- Loan agreement + eSign -->
     <section class="scr" id="s-agree">
-      <div class="hd"><button class="back" type="button" data-go="approved" aria-label="Back">‹</button><h3>Loan agreement</h3></div>
-      <div class="scroll" style="padding-bottom:110px">
-        <div class="box">
-          <div class="lbl">Key facts</div>
-          <div class="row"><span>Lender</span><b>RBI-registered NBFC partner</b></div>
-          <div class="row"><span>Amount</span><b id="ag-amt"></b></div>
-          <div class="row"><span>Tenure</span><b id="ag-ten"></b></div>
-          <div class="row"><span>Interest</span><b>0%</b></div>
-          <div class="row"><span>Late fee</span><b>As per agreement</b></div>
-        </div>
-        <div class="box"><div class="lbl">Repayment schedule</div><div class="sched" id="ag-sched"></div></div>
-        <div style="padding:0 18px"><button class="chk" type="button" id="ag-ok"><i>✓</i>I have read the loan agreement and Key Fact Statement.</button></div>
+      <div class="hd"><button class="back" type="button" data-go="buy" aria-label="Back">‹</button><h3>Loan agreement</h3></div>
+      <div class="scroll" style="padding-bottom:120px">
+        <div class="pad" style="padding-bottom:0"><div class="t-big" style="font-size:28px">Sign your <em class="m">loan agreement</em></div><p class="t-sub" style="font-size:12.5px;margin-top:6px">Your EMIs are a loan from our lending partner. Read the agreement and sign it with an OTP sent to your Aadhaar-linked mobile. Then you set up UPI AutoPay.</p></div>
+        <div class="paynow" id="ag-pay"></div>
+        <div class="box"><div class="row"><span style="color:var(--a-ink)">Loan amount</span><b id="ag-amt"></b></div><div class="row"><span style="color:var(--a-ink)">Interest</span><b>₹0</b></div><div class="row tot2"><span>Total payable</span><b id="ag-tot"></b></div></div>
+        <div class="box"><div class="lb">EMI plan</div><div style="font:400 17px 'Instrument Serif',serif" id="ag-n"></div><div class="emi" style="font-size:12px">0 of 3 paid</div><div class="prog"><i></i><i></i><i></i></div><div class="sched" id="ag-sched"></div><p class="emi" style="font-size:11.5px;margin-top:6px">Paid from your UPI on each due date, after your bank's notice a day before.</p></div>
+        <p class="below" style="padding:0 18px">The name on your Aadhaar must match the name on your KYC.</p>
       </div>
-      <div class="foot"><button class="cta full" type="button" id="ag-go" disabled>Sign with Aadhaar OTP</button></div>
+      <div class="foot"><button class="cta full" type="button" id="ag-go">Sign with Aadhaar</button></div>
       <div class="sheet" id="otp-sheet" role="dialog" aria-label="Aadhaar eSign">
         <div class="grab"></div>
         <div style="font-weight:600;font-size:16px">Aadhaar eSign</div>
@@ -286,56 +356,67 @@
       </div>
     </section>
 
-    <!-- 8. AutoPay -->
+    <!-- AutoPay + EMI 1 -->
     <section class="scr" id="s-autopay">
-      <div class="hd"><button class="back" type="button" data-go="agree" aria-label="Back">‹</button><h3>Set up <em class="serif" style="color:var(--mint)">AutoPay</em></h3></div>
-      <div class="scroll" style="padding:4px 18px 110px">
-        <p class="emi" style="font-size:13px;line-height:1.5">Your EMI is paid on the due date from your UPI app. You can cancel AutoPay any time after the last EMI.</p>
-        <div class="box" style="margin:14px 0"><div class="row"><span>Max per EMI</span><b id="au-max"></b></div><div class="row"><span>Frequency</span><b>Monthly</b></div></div>
-        <div class="lbl" style="font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase">Choose UPI app</div>
+      <div class="hd"><button class="back" type="button" data-go="agree" aria-label="Back">‹</button><h3>Set up <em class="m">AutoPay</em></h3></div>
+      <div class="scroll" style="padding:4px 18px 120px">
+        <p class="emi" style="font-size:13px;line-height:1.5">One approval in your UPI app pays EMI 1 now and sets up AutoPay for the other two.</p>
+        <div class="box" style="margin:14px 0"><div class="row"><span>Pay now (EMI 1)</span><b id="au-now"></b></div><div class="row"><span>AutoPay, monthly</span><b id="au-later"></b></div><div class="row"><span>Next debit</span><b id="au-next"></b></div></div>
+        <div style="font-size:11px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;font-weight:600">Choose UPI app</div>
         <div class="upis" id="upis">
           <button class="upi on" type="button"><span class="lg" style="background:#5F259F">Pe</span><div>PhonePe<small>Recommended</small></div></button>
           <button class="upi" type="button"><span class="lg" style="background:#1A73E8">G</span><div>Google Pay</div></button>
           <button class="upi" type="button"><span class="lg" style="background:#00B9F1">P</span><div>Paytm</div></button>
         </div>
       </div>
-      <div class="foot"><button class="cta full" type="button" id="au-go">Approve in UPI app</button></div>
+      <div class="foot"><button class="cta full" type="button" id="au-go"></button></div>
       <div class="sheet" id="upi-sheet" role="dialog" aria-label="Waiting for UPI approval">
         <div class="grab"></div>
         <div style="text-align:center;padding:6px 0 4px">
           <div class="ring" style="width:56px;height:56px;margin-bottom:14px"></div>
-          <div style="font-weight:600;font-size:16px" id="upi-t">Approve in your UPI app</div>
-          <p class="emi" style="font-size:12.5px;margin-top:6px" id="upi-s">Open the request and enter your UPI PIN</p>
+          <div style="font-weight:600;font-size:16px" id="upi-t"></div>
+          <p class="emi" style="font-size:12.5px;margin-top:6px" id="upi-s"></p>
         </div>
       </div>
     </section>
 
-    <!-- 9. Order placed -->
+    <!-- Order placed -->
     <section class="scr" id="s-done">
       <div class="scroll" style="padding-bottom:110px">
         <div style="text-align:center;padding:30px 24px 6px">
           <div class="badge">✓</div>
-          <div class="t-big">Order <em class="serif" style="color:var(--mint)">placed</em></div>
+          <div class="t-big">Order <em class="m">placed</em></div>
           <p class="t-sub" id="dn-sub"></p>
         </div>
-        <div class="box"><div class="mini"><img id="dn-img" alt=""><div><div class="name" id="dn-name" style="white-space:normal"></div><div class="emi" id="dn-app">AutoPay active · PhonePe</div></div></div></div>
-        <div class="box"><div class="lbl">Your EMIs</div><div class="sched" id="dn-sched"></div></div>
-        <p class="sample">A WhatsApp reminder goes out before each due date.</p>
+        <div class="box"><div class="mini"><img id="dn-img" alt=""><div><div class="name" id="dn-name" style="white-space:normal"></div><div class="emi" id="dn-app"></div></div></div></div>
+        <div class="box"><div class="lb">Your EMIs</div><div class="prog" id="dn-prog"><i></i><i></i><i></i></div><div class="sched" id="dn-sched"></div></div>
+        <p class="sample">Your bank sends a notice a day before each AutoPay debit, and sEMI sends a WhatsApp reminder.</p>
       </div>
       <div class="foot"><button class="ghost" type="button" data-go="home" style="flex:1">Keep shopping</button><button class="cta" type="button" data-go="profile" style="flex:1">See my limit</button></div>
     </section>
 
-    <!-- 10. Profile -->
-    <section class="scr" id="s-profile">
-      <div class="hd"><button class="back" type="button" data-go="home" aria-label="Back">‹</button><h3>Your <em class="serif" style="color:var(--mint)">profile</em></h3></div>
-      <div class="scroll" style="padding-bottom:40px">
-        <div class="prof-limit"><small>Your limit</small><strong id="pf-av">₹2,000<span>available of ₹2,000</span></strong><div class="bar"><i id="pf-bar" style="width:100%"></i></div><div class="emi" id="pf-used" style="margin-top:10px;font-size:13px">₹0 used</div></div>
-        <div class="box" id="pf-next" hidden><div class="lbl">Next EMI</div><div class="row"><span id="pf-date"></span><b id="pf-amt"></b></div><button class="cta full" type="button" style="margin-top:10px" data-toast="Pay Now opens UPI. Paying early frees your limit sooner.">Pay Now</button></div>
-        <div class="box"><div class="row"><span style="color:inherit">Your orders</span><b>›</b></div><div class="row"><span style="color:inherit">Terms of use</span><b>›</b></div><div class="row"><span style="color:inherit">Privacy policy</span><b>›</b></div></div>
-      </div>
+    <!-- Orders -->
+    <section class="scr" id="s-orders">
+      <div class="hd"><h3 style="padding-left:4px">Your <em class="m">orders</em></h3></div>
+      <div class="otabs"><button class="on" type="button">Ongoing</button><button type="button" data-toast="No cancelled orders">Cancelled</button></div>
+      <div class="scroll" style="padding-bottom:100px" id="o-list"></div>
+      <nav class="tabs" data-tabs="orders"></nav>
     </section>
 
-    <!-- 11. Real app video -->
+    <!-- Profile -->
+    <section class="scr" id="s-profile">
+      <div class="hd"><h3 style="padding-left:4px">Your <em class="m">profile</em></h3></div>
+      <div class="scroll" style="padding-bottom:100px">
+        <div class="box"><div class="prof"><span class="av">P</span><div><b>Priya Sharma</b><small>+91 ••••• ••210</small><br><span class="kyc" id="pf-kyc">KYC pending</span></div></div></div>
+        <div class="lim"><small>Your limit</small><strong id="pf-av"></strong><div class="bar"><i id="pf-bar"></i></div><div class="emi" id="pf-used" style="margin-top:10px;font-size:12.5px"></div></div>
+        <div class="box" id="pf-next" hidden><div class="lb">Next EMI</div><div class="row"><span id="pf-date"></span><b id="pf-amt"></b></div><button class="cta full" type="button" id="pf-pay" style="margin-top:10px">Pay Now</button><p class="emi" style="font-size:11.5px;margin-top:8px">Paying early adds the amount back to your limit straight away.</p></div>
+        <div class="box menu"><div class="row"><span style="color:inherit">Saved addresses</span><b>›</b></div><div class="row"><span style="color:inherit">Wishlist</span><b>›</b></div><button class="row" type="button" data-go="orders" style="width:100%"><span style="color:inherit">Your orders</span><b>›</b></button><div class="row"><span style="color:inherit">My tickets</span><b>›</b></div></div>
+        <div class="box menu"><div class="row"><span style="color:inherit">Terms of use</span><b>›</b></div><div class="row"><span style="color:inherit">Privacy policy</span><b>›</b></div><div class="row"><span style="color:inherit">Contact support</span><b>›</b></div></div>
+      </div>
+      <nav class="tabs" data-tabs="profile"></nav>
+    </section>
+
+    <!-- Real app video -->
     <section class="scr" id="s-real" style="padding-top:0;background:#000">
       <video class="realv" id="realv" src="semi-real.mp4" muted playsinline loop preload="metadata" aria-label="Video of the real sEMI app in use"></video>
       <span class="vtag">Real app · filmed on a test phone</span>
@@ -352,92 +433,167 @@
 <script>
 (function(){
   var $ = P.$, $$ = P.$$;
+  var LIMIT = 2000;
   var PRODUCTS = [
-    {id:'watch', img:'p_watch.jpg', brand:'Analogue India', name:'Minimalist Slim Series analog watch, black strap', price:1499, mrp:3999, emi:3},
-    {id:'tibra', img:'p_tibra.jpg', brand:'Tibra Attire', name:'Women cotton blend kurta set', price:417, mrp:1499, emi:3},
-    {id:'kotty', img:'p_kotty.jpg', brand:'KOTTY', name:'Women regular fit dark green jeans', price:280, mrp:1999, emi:3},
-    {id:'saabhi', img:'p_saabhi.jpg', brand:'Saabhi', name:'Printed viscose rayon flared kurta', price:317, mrp:2999, emi:3},
-    {id:'aero', img:'p_aerotick.jpg', brand:'aerotick', name:'Pack of 2 printed viscose kurtas', price:416, mrp:2999, emi:3},
-    {id:'kriska', img:'p_kriska.jpg', brand:'Kriska', name:'Embroidered viscose rayon A-line kurta', price:335, mrp:1999, emi:3}
+    {id:'watch', img:'p_watch.jpg', fit:'contain', brand:'Analogue India', name:'Minimalist Slim Series analog watch, black strap', price:1499, mrp:3999, rating:'4.1', count:'12,480', short:'12k',
+      colors:[['Black','#1d1d1d'],['Grey','#8a8d91'],['Brown','#6b4a2b']], sizes:null,
+      hl:['Dial: 40 mm, minimalist','Strap: soft silicone','Water resistant: splash proof','Warranty: 1 year'], spec:[['Brand','Analogue India'],['Ideal for','Men'],['Strap','Silicone'],['Return policy','7-day replacement']]},
+    {id:'tibra', img:'p_tibra.jpg', brand:'Tibra Attire', name:'Women cotton blend kurta set', price:417, mrp:1499, rating:'4.1', count:'3,212', short:'3.2k',
+      colors:[['Navy','#24305e'],['Maroon','#6d1a2a'],['Teal','#1f6f6a']], sizes:['S','M','L','XL','XXL'],
+      hl:['Fabric: cotton blend','Pattern: printed','Pack of 1','Wash: machine wash'], spec:[['Brand','Tibra Attire'],['Ideal for','Women'],['Occasion','Casual'],['Return policy','No return or exchange']]},
+    {id:'kotty', img:'p_kotty.jpg', brand:'KOTTY', name:'Women regular fit dark green jeans', price:280, mrp:1999, rating:'4.0', count:'8,904', short:'8.9k',
+      colors:[['Dark green','#1f3b2e'],['Blue','#2b4a7a'],['Black','#1d1d1d']], sizes:['26','28','30','32','34'],
+      hl:['Fit: regular','Rise: high','Fabric: cotton','Closure: button'], spec:[['Brand','KOTTY'],['Ideal for','Women'],['Occasion','Casual'],['Return policy','No return or exchange']]},
+    {id:'saabhi', img:'p_saabhi.jpg', brand:'Saabhi', name:'Printed viscose rayon flared kurta', price:317, mrp:2999, rating:'4.1', count:'2,076', short:'2k',
+      colors:[['Pink','#c2386b'],['Yellow','#d6a72a'],['Blue','#2f5ea8']], sizes:['S','M','L','XL','XXL'],
+      hl:['Fabric: viscose rayon','Pattern: printed','Sleeve: three-quarter','Pack of 1'], spec:[['Brand','Saabhi'],['Ideal for','Women'],['Occasion','Festive'],['Return policy','No return or exchange']]},
+    {id:'aero', img:'p_aerotick.jpg', brand:'aerotick', name:'Pack of 2 printed viscose kurtas', price:416, mrp:2999, rating:'4.0', count:'1,540', short:'1.5k',
+      colors:[['Green','#245b45'],['Maroon','#6d1a2a']], sizes:['S','M','L','XL'],
+      hl:['Fabric: viscose','Pack of 2','Pattern: printed','Wash: hand wash'], spec:[['Brand','aerotick'],['Ideal for','Women'],['Occasion','Casual'],['Return policy','No return or exchange']]},
+    {id:'kriska', img:'p_kriska.jpg', brand:'Kriska', name:'Embroidered viscose rayon A-line kurta', price:335, mrp:1999, rating:'4.1', count:'986', short:'986',
+      colors:[['Wine','#6a1b3a'],['Navy','#24305e']], sizes:['S','M','L','XL','XXL'],
+      hl:['Fabric: viscose rayon','Pattern: embroidered','Fit: A-line','Pack of 1'], spec:[['Brand','Kriska'],['Ideal for','Women'],['Occasion','Festive'],['Return policy','No return or exchange']]}
   ];
-  var LIMIT = 2000, state = {p:PRODUCTS[0], months:3, used:0};
-  function inr(n){ return '₹' + n.toLocaleString('en-IN'); }
-  function split(total, m){ var base = Math.ceil(total / m), out = []; var left = total; for(var i = 0; i < m; i++){ var x = i < m - 1 ? base : left; out.push(x); left -= x; } return out; }
-  function dates(m){ var d = new Date(), out = []; for(var i = 1; i <= m; i++){ var x = new Date(d.getFullYear(), d.getMonth() + i, 5); out.push(x.toLocaleDateString('en-IN', {day:'numeric', month:'short'})); } return out; }
+  // used = what is still blocked on the limit: an order blocks its full amount, each EMI paid frees that EMI
+  var st = {p:PRODUCTS[0], color:0, size:0, kyc:false, order:null, orders:[], used:0, upi:'PhonePe'};
+  function nextDue(){ return st.orders.filter(function(o){ return o.paid < 3; })[0]; }
 
-  // home grid
-  var grid = $('#grid');
-  PRODUCTS.forEach(function(p){
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'card';
-    b.innerHTML = '<img alt="" src="' + p.img + '"' + (p.id === 'watch' ? ' style="object-fit:contain;background:#fff"' : '') + '><div class="m"><span class="brand"></span><span class="name"></span><span class="pr">' + inr(p.price) + '<s>' + inr(p.mrp) + '</s></span><span class="off">' + Math.round((1 - p.price / p.mrp) * 100) + '% off</span><span class="emi">EMI up to ' + p.emi + ' months</span></div>';
-    b.querySelector('.brand').textContent = p.brand; b.querySelector('.name').textContent = p.name;
-    b.addEventListener('click', function(){ open(p); });
-    grid.appendChild(b);
+  function inr(n){ return '₹' + n.toLocaleString('en-IN'); }
+  function split(total){ var base = Math.ceil(total / 3); return [base, base, total - base * 2]; }
+  function dates(){ var d = new Date(), out = []; for(var i = 0; i < 3; i++){ var x = new Date(d.getFullYear(), d.getMonth() + i, Math.min(d.getDate(), 28)); out.push(x.toLocaleDateString('en-IN', {day:'numeric', month:'short'})); } return out; }
+  function avail(){ return LIMIT - st.used; }
+  function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+  // bottom tabs (Home, Orders, Profile share them)
+  $$('nav[data-tabs]').forEach(function(n){
+    var cur = n.dataset.tabs;
+    [['home','Home','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['shop','Shop','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'],['orders','Orders','<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>'],['profile','Profile','<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>']].forEach(function(t){
+      var b = document.createElement('button'); b.type = 'button'; if(t[0] === cur) b.className = 'on';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' + t[2] + '</svg>' + t[1];
+      if(t[0] === 'shop') b.dataset.toast = 'Shop tab is not part of this prototype'; else b.dataset.go = t[0];
+      n.appendChild(b);
+    });
   });
 
-  function open(p){
-    state.p = p; state.months = 3;
+  // home
+  var hr = new Date().getHours(); $('#greet').textContent = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  PRODUCTS.forEach(function(p){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'card';
+    b.innerHTML = '<div class="im"><img alt="" src="' + p.img + '"' + (p.fit ? ' style="object-fit:contain"' : '') + '><span class="rc">' + p.rating + ' <b>★</b> | ' + p.short + '</span></div><div class="m"><span class="brand"></span><span class="name"></span><span class="pr">' + inr(p.price) + '<s>' + inr(p.mrp) + '</s></span><span class="off">' + Math.round((1 - p.price / p.mrp) * 100) + '% off</span><span class="emi">' + inr(split(p.price)[0]) + '/month · 3 months</span></div>';
+    b.querySelector('.brand').textContent = p.brand; b.querySelector('.name').textContent = p.name;
+    b.addEventListener('click', function(){ openProduct(p); });
+    $('#grid').appendChild(b);
+  });
+
+  // product
+  function openProduct(p){
+    st.p = p; st.color = 0; st.size = 0;
+    var parts = split(p.price), off = Math.round((1 - p.price / p.mrp) * 100);
     $('#pd-img').src = p.img; $('#pd-brand').textContent = p.brand; $('#pd-name').textContent = p.name;
-    $('#pd-price').innerHTML = inr(p.price) + '<s>' + inr(p.mrp) + '</s><span>' + Math.round((1 - p.price / p.mrp) * 100) + '% off</span>';
-    plans(); P.go('product');
+    $('#pd-rate').textContent = '★ ' + p.rating + ' · ' + p.count + ' ratings';
+    $('#pd-mo').textContent = inr(parts[0]);
+    $('#pd-tot').innerHTML = 'Total ' + inr(p.price) + '<s>' + inr(p.mrp) + '</s><b>' + off + '% off</b>';
+    $('#pd-dur').innerHTML = inr(parts[0]) + ' <small>/month</small>';
+    $('#pd-split').textContent = parts.map(inr).join(' + ') + ' · 1st EMI at order · 0% interest';
+    $('#ft-mo').textContent = inr(parts[0]) + '/month'; $('#ft-tot').textContent = '3 months · Total ' + inr(p.price);
+    var sw = $('#pd-sw'); sw.innerHTML = '';
+    p.colors.forEach(function(c, i){ var x = document.createElement('i'); x.style.background = c[1]; if(i === 0) x.className = 'on'; x.title = c[0]; x.addEventListener('click', function(){ st.color = i; $$('#pd-sw i').forEach(function(y, j){ y.classList.toggle('on', j === i); }); $('#pd-col').textContent = c[0].toUpperCase(); }); sw.appendChild(x); });
+    $('#pd-col').textContent = p.colors[0][0].toUpperCase();
+    $('#pd-sizes-w').hidden = !p.sizes; var sz = $('#pd-sizes'); sz.innerHTML = '';
+    (p.sizes || []).forEach(function(s, i){ var x = document.createElement('button'); x.type = 'button'; x.textContent = s; if(i === 1){ x.className = 'on'; st.size = 1; } x.addEventListener('click', function(){ st.size = i; $$('#pd-sizes button').forEach(function(y, j){ y.classList.toggle('on', j === i); }); }); sz.appendChild(x); });
+    $('#pd-hl').innerHTML = p.hl.map(function(x){ return '<div>' + esc(x) + '</div>'; }).join('');
+    $('#pd-spec').innerHTML = p.spec.map(function(x){ return '<span>' + esc(x[0]) + '</span><div>' + esc(x[1]) + '</div>'; }).join('');
+    $('#pd-r').textContent = p.rating; $('#pd-rn').textContent = p.count + ' ratings';
+    $('#pin').value = '';
+    var ok = p.price <= avail();
+    $('#buy').disabled = !ok; $('#buy').textContent = ok ? 'Buy Now' : 'Over your limit';
+    if(!ok) P.toast('Only ' + inr(avail()) + ' of your limit is free. Pay an EMI to free up more.');
+    P.go('product');
   }
-  function plans(){
-    var box = $('#plans'); box.innerHTML = '';
-    [1,2,3].forEach(function(m){
-      var parts = split(state.p.price, m);
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'plan' + (m === state.months ? ' on' : '');
-      b.innerHTML = '<b>' + m + (m === 1 ? ' month' : ' months') + '</b><strong>' + inr(parts[0]) + (m > 1 ? '<small> /mo</small>' : '') + '</strong><span>' + (m === 1 ? 'Pay in full' : 'Total ' + inr(state.p.price)) + '</span>';
-      b.addEventListener('click', function(){ state.months = m; plans(); });
-      box.appendChild(b);
+  $('#pin-go').addEventListener('click', function(){ var v = $('#pin').value.trim(); if(!/^\d{6}$/.test(v)){ P.toast('Enter a 6-digit pincode'); return; } var d = new Date(); d.setDate(d.getDate() + 2); P.toast('Delivery by ' + d.toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short'})); });
+  $('#buy').addEventListener('click', function(){ P.go('buy'); });
+
+  function payNowCard(el, heading){
+    var parts = split(st.p.price), ds = dates();
+    el.innerHTML = '<div class="k">' + heading + '</div><div class="r"><div><strong>' + inr(parts[0]) + '</strong><em>1st EMI</em></div><div class="later">Later<b>' + inr(parts[1] + parts[2]) + '</b>2 EMIs, auto-paid</div></div>' +
+      '<div class="seg3"><i class="on"></i><i></i><i></i></div><div class="seg3l"><span>Today</span><span>' + ds[1] + ' – ' + ds[2] + '</span></div>' +
+      '<p>Paid with UPI when you approve AutoPay. The rest are taken on their own, on their dates.</p>';
+  }
+  function schedule(el, p, paid){
+    var parts = split(p.price), ds = dates(); el.innerHTML = '';
+    parts.forEach(function(x, i){
+      var d = document.createElement('div'); var isPaid = i < paid; if(isPaid) d.className = 'paid';
+      var status = isPaid ? 'Paid ✓' : (i === paid ? (paid === 0 ? 'Due today' : 'Due') : 'Upcoming');
+      d.innerHTML = '<i></i><div>EMI ' + (i + 1) + '<small>' + ds[i] + (i === 0 ? ' (at order)' : '') + '</small></div><div><b>' + inr(x) + '</b><em>' + status + '</em></div>';
+      el.appendChild(d);
     });
-    var parts = split(state.p.price, state.months);
-    $('#split').textContent = parts.map(inr).join(' + ') + ' · 0% interest · ₹0 down payment';
-    $('#ft-mo').textContent = state.months === 1 ? inr(state.p.price) : inr(parts[0]) + '/month';
-    $('#ft-tot').textContent = state.months === 1 ? 'Pay in full next month' : state.months + ' months · Total ' + inr(state.p.price);
-  }
-  function schedule(el){
-    var parts = split(state.p.price, state.months), ds = dates(state.months); el.innerHTML = '';
-    parts.forEach(function(x, i){ var d = document.createElement('div'); if(i === 0) d.className = 'first'; d.innerHTML = '<i></i><div>EMI ' + (i + 1) + ' <span>· ' + ds[i] + '</span></div><b>' + inr(x) + '</b>'; el.appendChild(d); });
   }
 
+  var rv = $('#realv');
   P.onGo = function(id){
+    var p = st.p, parts = split(p.price), ds = dates();
     if(id === 'real'){ rv.currentTime = 0; playReal(); } else if(!rv.paused){ rv.pause(); $('#vplay').hidden = false; }
-    var p = state.p, parts = split(p.price, state.months);
-    if(id === 'address'){
-      $('#ad-img').src = p.img; $('#ad-name').textContent = p.name;
-      $('#ad-plan').textContent = state.months === 1 ? 'Pay in full · next month' : state.months + ' monthly EMIs';
-      $('#ad-each').textContent = state.months === 1 ? 'Next month' : 'Each month × ' + state.months; $('#ad-mo').textContent = inr(parts[0]); $('#ad-tot').textContent = inr(p.price);
+    if(id === 'buy'){
+      $('#b-img').src = p.img; $('#b-name').textContent = p.name;
+      $('#b-var').textContent = p.colors[st.color][0] + (p.sizes ? ' · ' + p.sizes[st.size] : '');
+      $('#b-pr').innerHTML = inr(p.price) + ' <s style="color:var(--mut);font-weight:400;font-size:11px">' + inr(p.mrp) + '</s>';
+      $('#b-plan').textContent = inr(parts[0]) + ' a month from ' + ds[0];
+      payNowCard($('#b-pay'), 'Pay now to place your order');
+      $('#b-mrp').textContent = inr(p.mrp); $('#b-save').textContent = '−' + inr(p.mrp - p.price);
+      $('#b-rows').innerHTML = parts.map(function(x, i){ return '<div class="row"><span style="color:var(--a-ink)">EMI ' + (i + 1) + ' · ' + (i === 0 ? 'Today, ' : '') + ds[i] + '</span><b>' + inr(x) + '</b></div>'; }).join('');
+      $('#b-tot').textContent = inr(p.price);
+      $('#b-go').textContent = 'Pay 1st EMI · ' + inr(parts[0]);
+      $('#b-below').textContent = 'Pay EMI 1 now with UPI. The rest are paid on their own, ' + ds[1] + ' to ' + ds[2] + '.';
     }
     if(id === 'check') runCheck();
-    if(id === 'approved'){ $('#ap-ord').textContent = inr(p.price); $('#ap-left').textContent = inr(LIMIT - state.used - p.price); }
-    if(id === 'agree'){ $('#ag-amt').textContent = inr(p.price); $('#ag-ten').textContent = state.months + (state.months === 1 ? ' month' : ' months'); schedule($('#ag-sched')); }
-    if(id === 'autopay') $('#au-max').textContent = inr(parts[0]);
-    if(id === 'done'){
-      $('#dn-img').src = p.img; $('#dn-app').textContent = 'AutoPay active · ' + $('#upis .upi.on div').firstChild.textContent; $('#dn-name').textContent = p.name; schedule($('#dn-sched'));
-      $('#dn-sub').textContent = 'Arrives in 2 days. First EMI of ' + inr(parts[0]) + ' on ' + dates(1)[0] + '.';
-      if(!state.placed){ state.used += p.price; state.placed = true; }
+    if(id === 'approved'){ $('#ap-ord').textContent = inr(p.price); $('#ap-left').textContent = inr(avail() - p.price); }
+    if(id === 'agree'){
+      payNowCard($('#ag-pay'), 'After you sign, pay to place your order');
+      $('#ag-amt').textContent = inr(p.price); $('#ag-tot').textContent = inr(p.price);
+      $('#ag-n').textContent = '3 EMIs of ' + inr(parts[0]); schedule($('#ag-sched'), p, 0);
     }
-    if(id === 'profile' || id === 'home'){
-      var av = LIMIT - state.used, pct = (av / LIMIT * 100) + '%';
-      $('#h-limit').textContent = inr(av) + (state.used ? ' left' : ''); $('#h-bar').style.width = pct;
-      $('#pf-av').innerHTML = inr(av) + '<span>available of ₹2,000</span>'; $('#pf-bar').style.width = pct; $('#pf-used').textContent = inr(state.used) + ' used';
-      $('#pf-next').hidden = !state.used;
-      if(state.used){ $('#pf-date').textContent = dates(1)[0]; $('#pf-amt').textContent = inr(split(state.p.price, state.months)[0]); }
+    if(id === 'autopay'){
+      $('#au-now').textContent = inr(parts[0]); $('#au-later').textContent = inr(parts[1]) + ' + ' + inr(parts[2]); $('#au-next').textContent = ds[1];
+      $('#au-go').textContent = 'Approve and pay ' + inr(parts[0]);
+    }
+    if(id === 'done' && st.order){
+      var o = st.order;
+      $('#dn-img').src = o.p.img; $('#dn-name').textContent = o.p.name; $('#dn-app').textContent = 'AutoPay active · ' + st.upi;
+      $('#dn-sub').textContent = 'Arrives in 2 days. EMI 1 of ' + inr(split(o.p.price)[0]) + ' is paid. Next EMI on ' + ds[1] + '.';
+      schedule($('#dn-sched'), o.p, o.paid);
+      $$('#dn-prog i').forEach(function(x, i){ x.classList.toggle('on', i < o.paid); });
+    }
+    if(id === 'orders'){
+      var L = $('#o-list');
+      if(!st.orders.length){ L.innerHTML = '<div class="empty">No orders yet. Pick something on Home.</div>'; }
+      else L.innerHTML = st.orders.slice().reverse().map(function(o2){
+        var pp = split(o2.p.price);
+        return '<div class="box"><div class="mini"><img src="' + o2.p.img + '" alt=""><div style="flex:1"><span class="st2">' + (o2.paid === 3 ? 'Fully paid' : 'EMI ' + o2.paid + ' of 3 paid') + '</span><div class="name" style="white-space:normal;margin-top:4px">' + esc(o2.p.name) + '</div><div class="row" style="padding:2px 0"><span>' + (o2.paid < 3 ? 'Next ' + inr(pp[o2.paid]) + ' on ' + ds[o2.paid] : 'All EMIs paid') + '</span><b>' + inr(o2.p.price) + '</b></div></div></div></div>';
+      }).join('');
+    }
+    if(id === 'profile'){
+      var a = avail();
+      $('#pf-kyc').textContent = st.kyc ? 'KYC Verified' : 'KYC at first order';
+      $('#pf-av').innerHTML = inr(a) + '<span>of ₹2,000 left</span>';
+      $('#pf-bar').style.width = (a / LIMIT * 100) + '%';
+      $('#pf-used').textContent = inr(st.used) + ' used · ' + (st.used / LIMIT * 100).toFixed(1) + '%';
+      var o3 = nextDue(), nx = !!o3;
+      $('#pf-next').hidden = !nx;
+      if(nx){ $('#pf-date').textContent = 'EMI ' + (o3.paid + 1) + ' · ' + ds[o3.paid]; $('#pf-amt').textContent = inr(split(o3.p.price)[o3.paid]); }
     }
   };
 
   async function runCheck(){
     var rows = $$('#checks div'); rows.forEach(function(r){ r.classList.remove('ok'); });
     for(var i = 0; i < rows.length; i++){ await P.wait(850); rows[i].classList.add('ok'); }
-    await P.wait(500); P.go('approved');
+    await P.wait(500); st.kyc = true; P.go('approved');
   }
 
-  // KYC
+  // Pay 1st EMI: first-time users do KYC first, verified users go straight to the agreement
+  $('#b-go').addEventListener('click', function(){ P.go(st.kyc ? 'agree' : 'kyc'); });
   $('#k-ok').addEventListener('click', function(){ this.classList.toggle('on'); $('#k-go').disabled = !this.classList.contains('on'); });
   $('#k-go').addEventListener('click', function(){ P.go('check'); });
 
-  // agreement + OTP
-  $('#ag-ok').addEventListener('click', function(){ this.classList.toggle('on'); $('#ag-go').disabled = !this.classList.contains('on'); });
   $('#ag-go').addEventListener('click', async function(){
     P.sheet('otp-sheet', true);
     var cells = $$('#otp b'), code = '482913'; cells.forEach(function(c){ c.textContent = ''; c.classList.remove('f'); }); $('#otp-go').disabled = true;
@@ -447,39 +603,47 @@
   });
   $('#otp-go').addEventListener('click', async function(){ this.textContent = 'Signing…'; await P.wait(900); P.sheet('otp-sheet', false); this.textContent = 'Verify and sign'; P.toast('Agreement signed'); P.go('autopay'); });
 
-  // autopay
-  $$('#upis .upi').forEach(function(b){ b.addEventListener('click', function(){ $$('#upis .upi').forEach(function(x){ x.classList.toggle('on', x === b); }); }); });
+  $$('#upis .upi').forEach(function(b){ b.addEventListener('click', function(){ $$('#upis .upi').forEach(function(x){ x.classList.toggle('on', x === b); }); st.upi = b.querySelector('div').firstChild.textContent; }); });
   $('#au-go').addEventListener('click', async function(){
-    $('#upi-t').textContent = 'Approve in your UPI app'; $('#upi-s').textContent = 'Open the request and enter your UPI PIN';
+    var parts = split(st.p.price);
+    $('#upi-t').textContent = 'Approve in ' + st.upi; $('#upi-s').textContent = 'Enter your UPI PIN to pay ' + inr(parts[0]) + ' and set up AutoPay';
     P.sheet('upi-sheet', true); await P.wait(1800);
-    $('#upi-t').textContent = 'AutoPay is active'; $('#upi-s').textContent = 'Placing your order…'; await P.wait(900);
-    P.sheet('upi-sheet', false); P.go('done');
+    $('#upi-t').textContent = inr(parts[0]) + ' paid · AutoPay active'; $('#upi-s').textContent = 'Placing your order…'; await P.wait(900);
+    P.sheet('upi-sheet', false);
+    st.order = {p:st.p, paid:1, at:Date.now()}; st.orders.push(st.order);
+    st.used += st.p.price - parts[0]; // full order blocked, EMI 1 already paid back
+    P.go('done');
+  });
+  $('#pf-pay').addEventListener('click', async function(){
+    var o = nextDue(); if(!o) return;
+    var amt = split(o.p.price)[o.paid], btn = this;
+    btn.disabled = true; btn.textContent = 'Paying…'; await P.wait(1000);
+    o.paid++; st.used -= amt; btn.disabled = false; btn.textContent = 'Pay Now';
+    P.toast(inr(amt) + ' paid · added back to your limit'); P.onGo('profile');
   });
 
   // real app video
-  var rv = $('#realv');
   function playReal(){ var pr = rv.play(); if(pr && pr.catch) pr.catch(function(){}); $('#vplay').hidden = true; }
   $('#vplay').addEventListener('click', playReal);
   rv.addEventListener('click', function(){ if(rv.paused) playReal(); else { rv.pause(); $('#vplay').hidden = false; } });
   $('#watch').addEventListener('click', function(){ P.go('real'); document.body.classList.remove('show-notes'); });
 
-  // generic links
   document.addEventListener('click', function(e){
-    var g = e.target.closest('[data-go]'); if(g){ var t = g.dataset.go; if(t === 'done-orders') t = state.placed ? 'done' : 'profile'; P.go(t); return; }
-    var t2 = e.target.closest('[data-toast]'); if(t2) P.toast(t2.dataset.toast);
+    var g = e.target.closest('[data-go]'); if(g){ P.go(g.dataset.go); return; }
+    var t = e.target.closest('[data-toast]'); if(t) P.toast(t.dataset.toast);
   });
 
   P.init([
-    {id:'home', title:'Home feed', kicker:'Home feed', note:'Every card shows the price, the discount and "EMI up to 3 months", and the EMI limit sits at the top. I redesigned this feed so people see what they can afford before they tap.', stat:['7% → 12%','funnel conversion after the home feed redesign']},
-    {id:'product', title:'Pick an EMI plan', kicker:'Product page', note:'The plan picker shows the monthly amount and the total for 1, 2 or 3 months, before the user commits. No interest and no down payment, so the only decision is how long.'},
-    {id:'address', title:'Checkout', kicker:'Checkout', note:'The summary leads with "₹0 today". The user sees exactly what each month costs before we ask for anything personal.'},
-    {id:'kyc', title:'KYC at checkout', kicker:'Unlock EMI', note:'KYC is asked only when someone is buying, not at signup. Four fields, prefilled where we can, with a plain line on why we need them.'},
+    {id:'home', title:'Home feed', kicker:'Home feed', note:'Search, categories and a "For you" feed. Every card shows the monthly price next to the total. I redesigned this feed to lift funnel conversion.', stat:['7% → 12%','funnel conversion after the home feed redesign']},
+    {id:'product', title:'Product and EMI plan', kicker:'Product page', note:'The page leads with the monthly price. There is one plan: 3 months at 0% interest, with the 1st EMI paid at order. Products go up to ₹2,000, the size of the limit.'},
+    {id:'buy', title:'Pay-first checkout', kicker:'Checkout', note:'Buy Now shows exactly what is paid today (EMI 1) and what AutoPay takes later, with the dates, before anything is asked of the user.', stat:['3% → 15%','final-step checkout conversion after the checkout redesign']},
+    {id:'kyc', title:'KYC (first order)', kicker:'Unlock EMI', note:'KYC is asked only at the first EMI order, not at signup. Four fields with a plain line on why we need them. Verified users go straight to the agreement.'},
     {id:'check', title:'Credit check', kicker:'Credit check', note:'The lending partner pulls the credit report and sets the limit in seconds. Visible steps keep people waiting instead of backing out.'},
-    {id:'approved', title:'Approved', kicker:'Approval', note:'The approval shows the ₹2,000 limit and how much is left after this order, so the next purchase already feels possible.'},
-    {id:'agree', title:'Agreement and eSign', kicker:'Loan agreement', note:'Key facts first, then the repayment schedule, then a single Aadhaar OTP to sign. Part of the checkout redesign that lifted the final step.', stat:['3% → 15%','final-step checkout conversion']},
-    {id:'autopay', title:'UPI AutoPay', kicker:'Collections', note:'AutoPay is set up before the order is placed, so repayment does not depend on memory. WhatsApp reminders and a Pay Now gate do the rest.', stat:['95%','EMI recovery']},
-    {id:'done', title:'Order placed', kicker:'Confirmation', note:'The confirmation repeats the EMI schedule and the first due date, so there are no surprises when AutoPay runs.'},
-    {id:'profile', title:'Limit and Pay Now', kicker:'Profile', note:'The limit is always one tap away, and Pay Now lets people pay an EMI early and free up their limit.', stat:['₹47','CAC across 10K installs and 570+ buyers']},
+    {id:'approved', title:'Approved', kicker:'Approval', note:'The limit is ₹2,000. An order blocks its full amount, and each EMI paid adds back to it.'},
+    {id:'agree', title:'Loan agreement', kicker:'Loan agreement', note:'What is paid now, the loan amount, ₹0 interest and the full schedule, then one Aadhaar OTP to sign. The loan comes from our NBFC partner.'},
+    {id:'autopay', title:'UPI AutoPay + EMI 1', kicker:'Collections', note:'One approval in the UPI app pays EMI 1 and sets up AutoPay for the rest. Bank pre-debit notices, WhatsApp reminders and a Pay Now gate keep repayment on track.', stat:['95%','EMI recovery']},
+    {id:'done', title:'Order placed', kicker:'Confirmation', note:'The confirmation shows EMI 1 as paid and the next date, so there are no surprises when AutoPay runs.'},
+    {id:'profile', title:'Limit and Pay Now', kicker:'Limit', note:'After an order, the limit shows what is still blocked. Try Pay Now: the EMI goes straight back into the available limit. sEMI reached 10K installs and 570+ buyers at a ₹47 CAC.', stat:['₹47','CAC']},
     {id:'real', title:'Watch the real app', kicker:'The live app', note:'A short video of the live sEMI app on an Android phone: launch, home feed, categories, and a product with its EMI plan and reviews. Personal details are cut out.'}
   ], 'home');
 })();

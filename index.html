@@ -826,7 +826,7 @@ footer{border-top:1px solid var(--line);padding-block:22px 40px;display:flex;fle
   hold.addEventListener('keyup', function(e){ if(e.key === ' ' || e.key === 'Enter'){ endListen(); } });
 
   /* ---------- sEMI ---------- */
-  var se = {step:0, months:3}, PRICE = 1499;
+  var se = {step:0, months:3}, PRICE = 1499, EMI1 = 500, EMI_REST = [500, 499];
   function mo(n){ return n + (n === 1 ? ' month' : ' months'); }
   function inr(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); }
   function seRender(){
@@ -837,12 +837,10 @@ footer{border-top:1px solid var(--line);padding-block:22px 40px;display:flex;fle
     f.innerHTML = ''; b.innerHTML = '';
     function next(label, fn){ var x = el('button','pbtn', label); x.type = 'button'; x.addEventListener('click', fn || function(){ se.step++; seRender(); }); f.appendChild(x); return x; }
     if(s === 0){
-      b.innerHTML = '<div class="card2"><div class="prod"><div class="img"></div><div><b>Analogue minimalist watch</b><div class="mut">Free delivery in 2 days</div><div class="big2">' + inr(PRICE) + '</div></div></div></div><span class="mut">Choose your EMI plan</span>';
-      var plans = el('div','plans');
-      [1,2,3].forEach(function(m){ var x = el('button', null, '<b>' + inr(PRICE / m) + '</b><span class="mut">' + (m === 1 ? 'Pay in full' : '× ' + m + ' months') + '</span>'); x.type = 'button'; x.setAttribute('aria-pressed', String(se.months === m)); x.addEventListener('click', function(){ se.months = m; seRender(); }); plans.appendChild(x); });
-      b.appendChild(plans);
-      b.appendChild(el('span','mut','Illustrative plan amounts.'));
-      next('Buy now on EMI');
+      b.innerHTML = '<div class="card2"><div class="prod"><div class="img"></div><div><b>Analogue minimalist watch</b><div class="mut">Free delivery in 2 days</div><div class="big2">' + inr(EMI1) + '/month</div><div class="mut">3 months · Total ' + inr(PRICE) + '</div></div></div></div>' +
+        '<div class="card2"><span class="mut">Pay now to place your order</span><b>' + inr(EMI1) + ' · 1st EMI</b><span class="mut">Later, auto-paid</span><b>' + inr(EMI_REST[0] + EMI_REST[1]) + ' · 2 EMIs</b></div>' +
+        '<span class="mut">3 monthly EMIs · 0% interest · 1st EMI at order</span>';
+      next('Pay 1st EMI · ' + inr(EMI1));
     } else if(s === 1){
       b.innerHTML = '<b style="font-size:15px">Unlock EMI</b><span class="mut">One-time check. Takes under a minute.</span>' +
         '<div class="fld"><label for="se-pan">PAN</label><input id="se-pan" value="ABCDE1234F" readonly></div>' +
@@ -852,16 +850,16 @@ footer{border-top:1px solid var(--line);padding-block:22px 40px;display:flex;fle
       next('Check my eligibility');
     } else if(s === 2){
       b.innerHTML = '<div class="ctr"><div class="spin"></div><b>Checking your eligibility</b><span class="mut">With our lending partner</span></div>';
-      setTimeout(function(){ if(se.step === 2){ b.innerHTML = '<div class="ctr"><div class="ok">✓</div><b style="font-size:16px">You’re approved</b><span class="mut">Limit ₹2,000</span><span class="mut">EMI of ' + inr(PRICE / se.months) + ' for ' + mo(se.months) + '</span></div>'; next('Continue'); } }, 1600);
+      setTimeout(function(){ if(se.step === 2){ b.innerHTML = '<div class="ctr"><div class="ok">✓</div><b style="font-size:16px">You’re approved</b><span class="mut">Limit ₹2,000</span><span class="mut">This order uses ' + inr(PRICE) + ' of it</span></div>'; next('Continue'); } }, 1600);
     } else if(s === 3){
-      b.innerHTML = '<b style="font-size:15px">Loan agreement</b><div class="card2"><span class="mut">Amount</span><b>' + inr(PRICE) + '</b><span class="mut">Tenure</span><b>' + mo(se.months) + '</b><span class="mut">Monthly EMI</span><b>' + inr(PRICE / se.months) + '</b></div><span class="mut">You’ll sign with an Aadhaar OTP. No paperwork.</span>';
+      b.innerHTML = '<b style="font-size:15px">Loan agreement</b><div class="card2"><span class="mut">Amount</span><b>' + inr(PRICE) + '</b><span class="mut">Tenure</span><b>' + mo(se.months) + '</b><span class="mut">Interest</span><b>₹0</b></div><span class="mut">You’ll sign with an Aadhaar OTP. No paperwork.</span>';
       next('Sign with Aadhaar e-sign');
     } else if(s === 4){
-      b.innerHTML = '<b style="font-size:15px">Set up AutoPay</b><span class="mut">EMIs are collected automatically from your UPI app each month.</span><div class="card2"><span class="mut">Approve in your UPI app</span><b>' + inr(PRICE / se.months) + ' / month</b></div>';
-      next('I’ve approved it');
+      b.innerHTML = '<b style="font-size:15px">Set up AutoPay</b><span class="mut">One approval pays EMI 1 now and sets up AutoPay for the other two.</span><div class="card2"><span class="mut">Pay now</span><b>' + inr(EMI1) + '</b><span class="mut">AutoPay, monthly</span><b>' + inr(EMI_REST[0]) + ' + ' + inr(EMI_REST[1]) + '</b></div>';
+      next('Approve and pay ' + inr(EMI1));
     } else if(s === 5){
-      b.innerHTML = '<div class="ctr"><div class="ok">✓</div><b style="font-size:16px">Order placed</b><span class="mut">Your watch arrives in 2 days</span></div><span class="mut" style="margin-top:8px">A month later…</span>' +
-        '<div class="notif"><div class="nh"><i></i>WhatsApp · sEMI</div><b style="font-size:12.5px">Your EMI of ' + inr(PRICE / se.months) + ' is due in 3 days</b><button class="pay" type="button" id="se-pay">Pay now</button></div>';
+      b.innerHTML = '<div class="ctr"><div class="ok">✓</div><b style="font-size:16px">Order placed</b><span class="mut">EMI 1 paid · arrives in 2 days</span></div><span class="mut" style="margin-top:8px">A month later…</span>' +
+        '<div class="notif"><div class="nh"><i></i>WhatsApp · sEMI</div><b style="font-size:12.5px">Your EMI 2 of ' + inr(EMI_REST[0]) + ' is due in 3 days</b><button class="pay" type="button" id="se-pay">Pay now</button></div>';
       $('se-pay').addEventListener('click', function(){ se.step = 6; seRender(); });
       next('Start over', function(){ se.step = 0; seRender(); }).classList.add('ghost');
     } else {
