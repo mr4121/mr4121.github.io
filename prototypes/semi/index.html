@@ -193,10 +193,14 @@ em.m{font-family:"Instrument Serif",Georgia,serif;color:var(--mint)}
 .empty{color:var(--mut);text-align:center;padding:40px 20px;font-size:13px}
 .st2{display:inline-block;font-size:10.5px;font-weight:600;border-radius:6px;padding:1px 7px;background:rgba(107,227,180,.15);color:var(--mint)}
 .sample{font-size:10.5px;color:var(--mut);text-align:center;margin-top:8px;padding:0 18px}
-.realv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-.vtag{position:absolute;left:14px;top:52px;z-index:3;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
-.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;display:grid;place-items:center;z-index:3}
-@media (max-width:860px){.vtag{top:12px}}
+.shopc{border:1px solid rgba(107,227,180,.25);border-radius:20px;padding:14px;margin:0 18px 12px;background:rgba(16,50,40,.55)}
+.shopc .sh{display:flex;align-items:center;gap:12px}
+.shopc .sh img,.shopc .sh span.e{width:54px;height:54px;border-radius:14px;object-fit:cover;background:#fff;display:grid;place-items:center;font-size:24px;flex:none}
+.shopc .sh b{display:block;font:400 19px "Instrument Serif",serif}
+.shopc .sh small{color:var(--mut);font-size:11.5px}
+.shopc .sh button{margin-left:auto;color:var(--mint);font-size:12.5px;font-weight:600}
+.subs{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.subs button{border:1px solid rgba(107,227,180,.3);border-radius:999px;padding:6px 11px;font-size:12px;background:rgba(255,255,255,.03)}
 </style>
 </head>
 <body>
@@ -214,7 +218,7 @@ em.m{font-family:"Instrument Serif",Georgia,serif;color:var(--mint)}
     </div>
     <div class="note"><h2 id="note-h"></h2><p id="note-p"></p><span class="stat" id="note-stat" hidden></span></div>
     <ol class="steps" id="steps"></ol>
-    <div class="prow"><button class="pbtn" id="restart" type="button">Restart</button><button class="pbtn" type="button" id="watch">▶ Real app video</button><a class="pbtn" href="https://play.google.com/store/apps/details?id=com.semi.emi.onlineshopping.android" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Real app ↗</a></div>
+    <div class="prow"><button class="pbtn" id="restart" type="button">Restart</button><a class="pbtn" href="https://play.google.com/store/apps/details?id=com.semi.emi.onlineshopping.android" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Real app ↗</a></div>
     <p class="fine">Prototype I built to show the shipped flow. Sample data only: nothing you type is sent anywhere. Numbers in the notes are from the live product.</p>
   </aside>
 
@@ -416,11 +420,18 @@ em.m{font-family:"Instrument Serif",Georgia,serif;color:var(--mint)}
       <nav class="tabs" data-tabs="profile"></nav>
     </section>
 
-    <!-- Real app video -->
-    <section class="scr" id="s-real" style="padding-top:0;background:#000">
-      <video class="realv" id="realv" src="semi-real.mp4" muted playsinline loop preload="metadata" aria-label="Video of the real sEMI app in use"></video>
-      <span class="vtag">Real app · filmed on a test phone</span>
-      <button class="vplay" id="vplay" type="button" aria-label="Play">▶</button>
+    <!-- Shop by category -->
+    <section class="scr" id="s-shop">
+      <div class="hd"><h3 style="padding-left:4px">Shop by <em class="m">category</em></h3></div>
+      <div class="scroll" style="padding:6px 0 100px" id="shop-list"></div>
+      <nav class="tabs" data-tabs="shop"></nav>
+    </section>
+
+    <!-- Category listing -->
+    <section class="scr" id="s-list">
+      <div class="hd"><button class="back" type="button" data-go="shop" aria-label="Back">‹</button><h3 id="ls-title"></h3></div>
+      <div class="chips" style="padding-top:6px"><button class="chip" type="button">Men</button><button class="chip on" type="button">Women</button><button class="chip" type="button">Kids</button></div>
+      <div class="scroll"><p class="emi" id="ls-note" style="padding:0 18px 10px;font-size:12px" hidden></p><div class="grid" id="ls-grid" style="padding-bottom:30px"></div></div>
     </section>
 
     <div class="sheet-bg"></div>
@@ -470,20 +481,49 @@ em.m{font-family:"Instrument Serif",Georgia,serif;color:var(--mint)}
     [['home','Home','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['shop','Shop','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'],['orders','Orders','<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>'],['profile','Profile','<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>']].forEach(function(t){
       var b = document.createElement('button'); b.type = 'button'; if(t[0] === cur) b.className = 'on';
       b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' + t[2] + '</svg>' + t[1];
-      if(t[0] === 'shop') b.dataset.toast = 'Shop tab is not part of this prototype'; else b.dataset.go = t[0];
+      b.dataset.go = t[0];
       n.appendChild(b);
     });
   });
 
   // home
   var hr = new Date().getHours(); $('#greet').textContent = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
-  PRODUCTS.forEach(function(p){
+  function card(p){
     var b = document.createElement('button'); b.type = 'button'; b.className = 'card';
     b.innerHTML = '<div class="im"><img alt="" src="' + p.img + '"' + (p.fit ? ' style="object-fit:contain"' : '') + '><span class="rc">' + p.rating + ' <b>★</b> | ' + p.short + '</span></div><div class="m"><span class="brand"></span><span class="name"></span><span class="pr">' + inr(p.price) + '<s>' + inr(p.mrp) + '</s></span><span class="off">' + Math.round((1 - p.price / p.mrp) * 100) + '% off</span><span class="emi">' + inr(split(p.price)[0]) + '/month · 3 months</span></div>';
     b.querySelector('.brand').textContent = p.brand; b.querySelector('.name').textContent = p.name;
     b.addEventListener('click', function(){ openProduct(p); });
-    $('#grid').appendChild(b);
+    return b;
+  }
+  PRODUCTS.forEach(function(p){ $('#grid').appendChild(card(p)); });
+
+  // shop by category (sections and sub-categories as in the live app)
+  var CATS = [
+    {name:'Fashion', img:'c_fashion.jpg', count:'9,018 products', subs:['Kurti Sets','Saree Essentials','Nightwear','Footwear','Innerwear','Dresses','Rainwear','Jeans','T-shirts','Kurtis','Winter Wear','Ethnic Wear','Jumpsuits & Rompers','Activewear','Bottom Wear','Watches','Shirts','Kids Specials','Sarees','Fabrics','Accessories','Tops','Trousers','Co-ord Sets']},
+    {name:'Toys', img:'c_toys.jpg', count:'208 products', subs:['Games & Puzzles','Outdoor Toys','Art & Craft','Dolls','Baby Toys','Action Toys','Musical Toys','Soft Toys']},
+    {name:'Automotive', img:'c_auto.jpg', subs:[]},
+    {name:'Pet Supplies', emoji:'🐾', count:'33 products', subs:['Dogs','Cats']},
+    {name:'Home', img:'c_home.jpg', count:'57 products', subs:['Utility Lighting','Kitchen & Table Linen','Bed Linen','Bath Linen','Decor Lighting','Furniture Accessories','Floor Coverings','Curtains','Cushions','Covers']},
+    {name:'Electronics', emoji:'📱', count:'2,154 products', subs:['Personal Care Appliances','Mobiles','Mobile Accessories','Kitchen Appliances','Wearables','Audio','Home Appliances','Large Appliances','Cameras','Televisions']}
+  ];
+  var MATCH = {'Kurtis':['tibra','saabhi','aero','kriska'],'Kurti Sets':['tibra','aero'],'Ethnic Wear':['tibra','saabhi','aero','kriska'],'Dresses':['kriska','saabhi'],'Jeans':['kotty'],'Bottom Wear':['kotty'],'Trousers':['kotty'],'Watches':['watch'],'Accessories':['watch'],'Wearables':['watch'],'Fashion':['watch','tibra','kotty','saabhi','aero','kriska']};
+  CATS.forEach(function(c){
+    var d = document.createElement('div'); d.className = 'shopc';
+    d.innerHTML = '<div class="sh">' + (c.img ? '<img src="' + c.img + '" alt="">' : '<span class="e">' + c.emoji + '</span>') + '<div><b></b><small>' + (c.count || '') + '</small></div><button type="button">See all</button></div>' + (c.subs.length ? '<div class="subs"></div>' : '');
+    d.querySelector('b').textContent = c.name;
+    d.querySelector('.sh button').addEventListener('click', function(){ openList(c.name); });
+    c.subs.forEach(function(s){ var x = document.createElement('button'); x.type = 'button'; x.textContent = s; x.addEventListener('click', function(){ openList(s); }); d.querySelector('.subs').appendChild(x); });
+    $('#shop-list').appendChild(d);
   });
+  function openList(name){
+    $('#ls-title').textContent = name;
+    var ids = MATCH[name], g = $('#ls-grid'); g.innerHTML = '';
+    var list = ids ? PRODUCTS.filter(function(p){ return ids.indexOf(p.id) > -1; }) : PRODUCTS;
+    $('#ls-note').hidden = !!ids;
+    $('#ls-note').textContent = 'This prototype has six sample products, so here they all are.';
+    list.forEach(function(p){ g.appendChild(card(p)); });
+    P.go('list');
+  }
 
   // product
   function openProduct(p){
@@ -529,10 +569,8 @@ em.m{font-family:"Instrument Serif",Georgia,serif;color:var(--mint)}
     });
   }
 
-  var rv = $('#realv');
   P.onGo = function(id){
     var p = st.p, parts = split(p.price), ds = dates();
-    if(id === 'real'){ rv.currentTime = 0; playReal(); } else if(!rv.paused){ rv.pause(); $('#vplay').hidden = false; }
     if(id === 'buy'){
       $('#b-img').src = p.img; $('#b-name').textContent = p.name;
       $('#b-var').textContent = p.colors[st.color][0] + (p.sizes ? ' · ' + p.sizes[st.size] : '');
@@ -622,11 +660,6 @@ em.m{font-family:"Instrument Serif",Georgia,serif;color:var(--mint)}
     P.toast(inr(amt) + ' paid · added back to your limit'); P.onGo('profile');
   });
 
-  // real app video
-  function playReal(){ var pr = rv.play(); if(pr && pr.catch) pr.catch(function(){}); $('#vplay').hidden = true; }
-  $('#vplay').addEventListener('click', playReal);
-  rv.addEventListener('click', function(){ if(rv.paused) playReal(); else { rv.pause(); $('#vplay').hidden = false; } });
-  $('#watch').addEventListener('click', function(){ P.go('real'); document.body.classList.remove('show-notes'); });
 
   document.addEventListener('click', function(e){
     var g = e.target.closest('[data-go]'); if(g){ P.go(g.dataset.go); return; }
@@ -635,6 +668,7 @@ em.m{font-family:"Instrument Serif",Georgia,serif;color:var(--mint)}
 
   P.init([
     {id:'home', title:'Home feed', kicker:'Home feed', note:'Search, categories and a "For you" feed. Every card shows the monthly price next to the total. I redesigned this feed to lift funnel conversion.', stat:['7% → 12%','funnel conversion after the home feed redesign']},
+    {id:'shop', title:'Shop by category', kicker:'Shop', note:'Every category and its sub-categories on one screen, one tap from a filtered list. Try Kurtis, Jeans or Watches.'},
     {id:'product', title:'Product and EMI plan', kicker:'Product page', note:'The page leads with the monthly price. There is one plan: 3 months at 0% interest, with the 1st EMI paid at order. Products go up to ₹2,000, the size of the limit.'},
     {id:'buy', title:'Pay-first checkout', kicker:'Checkout', note:'Buy Now shows exactly what is paid today (EMI 1) and what AutoPay takes later, with the dates, before anything is asked of the user.', stat:['3% → 15%','final-step checkout conversion after the checkout redesign']},
     {id:'kyc', title:'KYC (first order)', kicker:'Unlock EMI', note:'KYC is asked only at the first EMI order, not at signup. Four fields with a plain line on why we need them. Verified users go straight to the agreement.'},
@@ -643,8 +677,7 @@ em.m{font-family:"Instrument Serif",Georgia,serif;color:var(--mint)}
     {id:'agree', title:'Loan agreement', kicker:'Loan agreement', note:'What is paid now, the loan amount, ₹0 interest and the full schedule, then one Aadhaar OTP to sign. The loan comes from our NBFC partner.'},
     {id:'autopay', title:'UPI AutoPay + EMI 1', kicker:'Collections', note:'One approval in the UPI app pays EMI 1 and sets up AutoPay for the rest. Bank pre-debit notices, WhatsApp reminders and a Pay Now gate keep repayment on track.', stat:['95%','EMI recovery']},
     {id:'done', title:'Order placed', kicker:'Confirmation', note:'The confirmation shows EMI 1 as paid and the next date, so there are no surprises when AutoPay runs.'},
-    {id:'profile', title:'Limit and Pay Now', kicker:'Limit', note:'After an order, the limit shows what is still blocked. Try Pay Now: the EMI goes straight back into the available limit. sEMI reached 10K installs and 570+ buyers at a ₹47 CAC.', stat:['₹47','CAC']},
-    {id:'real', title:'Watch the real app', kicker:'The live app', note:'A short video of the live sEMI app on an Android phone: launch, home feed, categories, and a product with its EMI plan and reviews. Personal details are cut out.'}
+    {id:'profile', title:'Limit and Pay Now', kicker:'Limit', note:'After an order, the limit shows what is still blocked. Try Pay Now: the EMI goes straight back into the available limit. sEMI reached 10K installs and 570+ buyers at a ₹47 CAC.', stat:['₹47','CAC']}
   ], 'home');
 })();
 </script>
