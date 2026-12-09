@@ -58,6 +58,7 @@ p{margin:0}
 .lens{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex-shrink:0;background:var(--paper)}
 .lens button{font:500 .8rem var(--sans);border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .lens button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+[data-locked] .lens{display:none}
 @media (max-width:780px){.top nav{display:none}.top .wrap{justify-content:space-between}}
 
 /* hero */
@@ -703,8 +704,14 @@ footer{border-top:1px solid var(--line);padding-block:22px 40px;display:flex;fle
     document.querySelectorAll('.lens button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
     if(write){ try{ history.replaceState(null, '', '#' + l); }catch(e){} }
   }
-  setLens(location.hash === '#growth' ? 'growth' : 'ai', false);
-  window.addEventListener('hashchange', function(){ var x = location.hash.slice(1); if(x === 'ai' || x === 'growth') setLens(x, false); });
+  var locked = (location.search.match(/[?&]view=(ai|growth)\b/) || [])[1];
+  if(locked){
+    root.setAttribute('data-locked', '');
+    setLens(locked, false);
+  } else {
+    setLens(location.hash === '#growth' ? 'growth' : 'ai', false);
+    window.addEventListener('hashchange', function(){ var x = location.hash.slice(1); if(x === 'ai' || x === 'growth') setLens(x, false); });
+  }
   document.querySelectorAll('.lens button').forEach(function(b){ b.addEventListener('click', function(){ setLens(b.dataset.set, true); }); });
 
   /* email */
