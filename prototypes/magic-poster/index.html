@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Magic Poster prototype · Mohit Raj</title>
+<meta name="description" content="Clickable prototype of Magic Poster, a conversational AI poster app: setup, a daily feed, chat-to-poster, like and dislike feedback, save and share, paywall.">
+<meta property="og:title" content="Magic Poster prototype · Mohit Raj">
+<meta property="og:description" content="Type it, get a poster. Conversational AI poster app, end to end, with the product decisions behind each screen.">
+<meta property="og:image" content="https://mr4121.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,600;1,600&display=swap">
+<link rel="stylesheet" href="../shell.css">
+<style>
+.screen{--a-bg:#07060B;--a-ink:#F3F1F8;--a-sheet:#16141D;--mut:#9C98A8;--pur:#7C5CFF;--pur2:#9B7BFF;--card:#15131B;--line:rgba(255,255,255,.08);
+  background:radial-gradient(120% 50% at 50% -5%,#24164A 0%,#0B0912 50%,#07060B 100%);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px}
+.btn-p{background:linear-gradient(90deg,#6C4DF6,#8B6BFF);color:#fff;font-weight:600;border-radius:999px;padding:15px 20px;width:100%;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-p:disabled{opacity:.4}
+.btn-w{background:#fff;color:#111;font-weight:600;border-radius:14px;padding:15px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px}
+.logo{width:96px;height:96px;border-radius:26px;background:radial-gradient(circle at 50% 30%,#2A2266,#0E0B26);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 20px 50px rgba(108,77,246,.35);margin:0 auto}
+.logo b{font:800 46px "Plus Jakarta Sans";background:linear-gradient(180deg,#fff,#C9BCFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.feat{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:18px;padding:6px 14px;margin-top:26px;text-align:left}
+.feat div{display:flex;gap:12px;align-items:center;padding:10px 0}
+.feat div+div{border-top:1px solid var(--line)}
+.feat i{width:30px;height:30px;border-radius:9px;background:rgba(124,92,255,.15);display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
+.feat b{font-size:13.5px;font-weight:600;display:block}
+.feat small{color:var(--mut);font-size:11.5px}
+.wrap{padding:16px 20px;flex:1;display:flex;flex-direction:column}
+.kick2{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mut)}
+.title{font-size:24px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.sub2{color:var(--mut);font-size:13px;margin-top:4px}
+.lbl2{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mut);margin:18px 0 8px}
+.in{width:100%;background:#16141D;border:1px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;font-size:14px;resize:none}
+.in:focus{border-color:var(--pur)}
+.logo-up{width:84px;height:84px;border-radius:20px;background:#F3EBDD;display:grid;place-items:center;margin:16px auto 0;position:relative}
+.logo-up span{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:#E8E4F5;color:#4B3BAE;display:grid;place-items:center;font-weight:700;font-size:15px;border:2px solid #07060B}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500}
+.pill.on{border-color:var(--pur);background:rgba(124,92,255,.15);color:#D9CFFF}
+.sw{display:flex;gap:10px}
+.sw button{width:44px;height:44px;border-radius:12px;border:2px solid transparent;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;padding:0}
+.sw button.on{border-color:#fff}
+.sw button i{display:block}
+.chead{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 10px;border-bottom:1px solid var(--line)}
+.chead .m{width:34px;height:34px;border-radius:50%;background:#1D1745;display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.chead b{font-size:16px;font-weight:700}
+.chead button{color:var(--pur2);font-size:20px}
+.msgs{padding:14px 14px 10px;display:flex;flex-direction:column;gap:10px}
+.me{align-self:flex-end;max-width:78%;background:var(--pur);color:#fff;padding:10px 14px;border-radius:18px 18px 4px 18px;font-size:13.5px;line-height:1.4}
+.bot{align-self:flex-start;max-width:82%;background:#1A1822;padding:10px 14px;border-radius:18px 18px 18px 4px;font-size:13.5px;line-height:1.4}
+.pcard{align-self:flex-start;width:76%;background:#1A1822;border-radius:18px;padding:8px;display:grid;gap:8px}
+.pcard .cap{font-size:13px;padding:2px 6px 0}
+.acts{display:flex;gap:6px}
+.acts button{flex:1;border-radius:999px;padding:8px 0;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px}
+.acts .sv{background:var(--pur);color:#fff}
+.acts .sh{border:1px solid rgba(255,255,255,.18)}
+.rate{display:flex;gap:6px;justify-content:flex-end;padding:0 4px 2px}
+.rate button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-size:13px;display:grid;place-items:center;transition:.2s}
+.rate button.on{background:rgba(124,92,255,.25);border-color:var(--pur)}
+.gen{aspect-ratio:4/5;border-radius:12px;background:linear-gradient(110deg,#1B1925 30%,#2A2738 50%,#1B1925 70%);background-size:220% 100%;animation:sh 1.4s linear infinite;display:grid;place-items:center;color:var(--pur2);font-size:30px}
+@keyframes sh{to{background-position:-120% 0}}
+.gen-cap{font-size:11.5px;color:var(--mut);padding:0 4px}
+.sugg{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 4px;scrollbar-width:none}
+.sugg::-webkit-scrollbar{display:none}
+.sugg button{flex:none;border:1px solid rgba(124,92,255,.45);color:#D9CFFF;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:500;background:rgba(124,92,255,.08)}
+.compose{display:flex;gap:8px;align-items:center;margin:6px 12px 22px;background:#16141D;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 14px}
+.compose input{flex:1;background:none;border:0;outline:none;font-size:14px}
+.compose button{width:36px;height:36px;border-radius:50%;background:var(--pur);color:#fff;display:grid;place-items:center;font-size:15px}
+/* posters */
+.poster{aspect-ratio:4/5;border-radius:12px;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10% 8%;container-type:inline-size}
+.poster .frame{position:absolute;inset:4%;border:1px solid currentColor;opacity:.3;border-radius:4px;pointer-events:none}
+.poster .ico{width:30cqw;height:30cqw;margin-bottom:5cqw}
+.poster .k{font:700 3.2cqw "Plus Jakarta Sans";letter-spacing:.3em;opacity:.85}
+.poster .h{font:400 17cqw/0.92 "Bebas Neue",sans-serif;letter-spacing:.01em;margin:2cqw 0}
+.poster .s{font:700 4cqw "Plus Jakarta Sans";letter-spacing:.24em}
+.poster .d{font:600 3.3cqw "Plus Jakarta Sans";letter-spacing:.16em;margin-top:5cqw;opacity:.9}
+.poster .b{font:800 3.6cqw "Plus Jakarta Sans";letter-spacing:.24em;margin-top:3cqw}
+.poster .f{font:600 2.4cqw "Plus Jakarta Sans";letter-spacing:.2em;opacity:.6;margin-top:1cqw}
+.pz-green{background:radial-gradient(circle at 50% 40%,#21503C,#0F2A20 70%);color:#F4EBD8}
+.pz-cream{background:#F2E7D3;color:#1D4A36}
+.pz-cream .h{color:#1D4A36}.pz-cream .s{color:#A0702A}
+.pz-cream::before{content:"";position:absolute;right:-12%;top:-12%;width:45%;aspect-ratio:1;border-radius:50%;background:#E9C77F;opacity:.7}
+.pz-festive{background:radial-gradient(circle at 50% 30%,#7A1730,#3E0716 75%);color:#F7D58A}
+.pz-festive .h{font-family:"Playfair Display",serif;font-style:italic;font-size:15cqw;line-height:1}
+.pz-sun{background:linear-gradient(180deg,#FFD9A8 0%,#FFB385 55%,#F0866A 100%);color:#3A1A10}
+.pz-ink{background:#111;color:#fff}
+.pz-ink .h{color:#B9A6FF}
+.pz-lilac{background:linear-gradient(160deg,#EDE7FF,#CDBDFF);color:#2A1C6E}
+/* feed */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 16px 100px}
+.fitem{border-radius:14px;overflow:hidden;position:relative;text-align:left}
+.fitem .tagx{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:600;padding:4px 8px;border-radius:999px;backdrop-filter:blur(6px)}
+.fhead{padding:6px 18px 12px}
+.fhead h3{font-size:22px;font-weight:700}
+.fhead p{color:var(--mut);font-size:12.5px;margin-top:2px}
+.fab{position:absolute;left:16px;right:16px;bottom:26px;z-index:6}
+/* viewer */
+.viewer{background:#000}
+.viewer .x{position:absolute;right:16px;top:54px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:16px;z-index:3}
+.viewer .vp{flex:1;display:grid;place-items:center;padding:20px}
+.viewer .vp .poster{width:100%;border-radius:6px}
+.saved{align-self:center;background:#1E1C24;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;opacity:0;transition:.3s;margin-bottom:12px}
+.saved.on{opacity:1}
+.vacts{display:flex;gap:10px;padding:0 18px 30px}
+.vacts button{flex:1}
+.share-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:11.5px;color:var(--mut);margin-top:12px}
+.share-row i{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;margin:0 auto 6px;font-style:normal;color:#fff;font-weight:700}
+/* dislike sheet */
+.reasons{display:grid;gap:8px;margin:14px 0 16px}
+.reasons button{border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;font-size:13.5px}
+.reasons button.on{border-color:var(--pur);background:rgba(124,92,255,.14)}
+/* paywall */
+.pw{flex:1;display:flex;flex-direction:column;padding:20px 22px 28px}
+.pw h2{font-size:27px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin-top:18px}
+.pw h2 em{font-style:normal;color:var(--pur2)}
+.stack{display:flex;justify-content:center;height:190px;position:relative;margin-top:8px}
+.stack .poster{position:absolute;width:120px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.ben{display:grid;gap:12px;margin:22px 0}
+.ben div{display:flex;gap:12px;align-items:flex-start;font-size:13.5px}
+.ben i{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(124,92,255,.2);color:var(--pur2);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.ben small{display:block;color:var(--mut);font-size:12px}
+.later{color:var(--mut);font-size:13px;margin-top:12px;text-align:center;width:100%}
+</style>
+</head>
+<body>
+<header class="pbar">
+  <a href="../../#case-poster">← Mohit Raj · Portfolio</a>
+  <span class="tag">Magic Poster · Prototype</span>
+  <button class="nb" type="button">Notes</button>
+</header>
+<main class="stage">
+  <aside class="notes" aria-label="Notes on this prototype">
+    <div>
+      <span class="kick">Clickable prototype · Generative AI 0→1</span>
+      <h1>Magic Poster</h1>
+      <p class="lede">Small businesses type what they want to promote and get a finished poster in the chat. Live in the US, Europe and South Africa.</p>
+    </div>
+    <div class="note"><h2 id="note-h"></h2><p id="note-p"></p><span class="stat" id="note-stat" hidden></span></div>
+    <ol class="steps" id="steps"></ol>
+    <div class="prow"><button class="pbtn" id="restart" type="button">Restart</button><a class="pbtn" href="https://play.google.com/store/apps/details?id=com.magicposter.business.aipostermaker" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Real app ↗</a></div>
+    <p class="fine">Prototype I built to show the shipped flow. Posters here are pre-made designs, not live AI output, and generation is sped up. Numbers in the notes are from the live product.</p>
+  </aside>
+
+  <div class="device"><div class="screen" id="app">
+    <div class="sbar"><span>9:41</span><i><s></s><b></b></i></div>
+
+    <!-- 1. Sign in -->
+    <section class="scr" id="s-splash">
+      <div class="wrap" style="justify-content:center;text-align:center">
+        <div style="margin-top:auto">
+          <div class="logo"><b>M</b></div>
+          <div style="font-size:28px;font-weight:800;margin-top:20px">Magic Poster</div>
+          <div class="sub2" style="font-size:14px">Just your business name. AI does the rest.</div>
+          <div class="feat">
+            <div><i>☀️</i><span><b>A fresh poster every morning</b><small>Ready before you open. No design work.</small></span></div>
+            <div><i>💼</i><span><b>Made for your business</b><small>Your name, your offers, your industry.</small></span></div>
+            <div><i>⤴</i><span><b>Post in 10 seconds</b><small>Straight to Instagram, Facebook or print.</small></span></div>
+          </div>
+        </div>
+        <div style="margin-top:auto;padding-bottom:12px">
+          <button class="btn-w" type="button" data-go="setup"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+          <p style="font-size:11px;color:var(--mut);margin-top:12px">By continuing, you agree to our Terms of Use and Privacy Policy</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Setup -->
+    <section class="scr" id="s-setup">
+      <div class="wrap scroll">
+        <div class="kick2">STEP 1 OF 2</div>
+        <div class="title">Tell us about your business</div>
+        <div class="sub2">Your logo and name appear on every poster.</div>
+        <div class="logo-up"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#1D4A36" stroke-width="2.4" stroke-linecap="round"><path d="M10 20h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z"/><path d="M34 23h3a4 4 0 0 1 0 8h-3"/><path d="M17 8c-2 3 2 4 0 7M23 8c-2 3 2 4 0 7M29 8c-2 3 2 4 0 7"/></svg><span>+</span></div>
+        <div class="lbl2">BUSINESS NAME</div>
+        <input class="in" id="biz" value="Harbor &amp; Vine Coffee" maxlength="28" aria-label="Business name">
+        <div class="lbl2">DESCRIPTION</div>
+        <textarea class="in" id="desc" rows="3" aria-label="Description">Neighbourhood coffee roastery and café. Single-origin espresso, house-baked pastries, open seven days.</textarea>
+        <div style="margin-top:auto;padding-top:18px"><button class="btn-p" type="button" data-go="setup2">Continue →</button></div>
+      </div>
+    </section>
+
+    <!-- 3. Setup 2 -->
+    <section class="scr" id="s-setup2">
+      <div class="wrap scroll">
+        <div class="kick2">STEP 2 OF 2</div>
+        <div class="title">What do you post about?</div>
+        <div class="sub2">Pick a few. We use this for your morning posters.</div>
+        <div class="lbl2">TOPICS</div>
+        <div class="pills" id="topics"><button class="pill on" type="button">Offers</button><button class="pill on" type="button">New items</button><button class="pill" type="button">Events</button><button class="pill on" type="button">Festivals</button><button class="pill" type="button">Opening hours</button><button class="pill" type="button">Hiring</button></div>
+        <div class="lbl2">BRAND COLOURS</div>
+        <div class="sw" id="swatches">
+          <button class="on" type="button" aria-label="Green and cream"><i style="background:#1D4A36"></i><i style="background:#F2E7D3"></i></button>
+          <button type="button" aria-label="Black and lilac"><i style="background:#111"></i><i style="background:#B9A6FF"></i></button>
+          <button type="button" aria-label="Maroon and gold"><i style="background:#5A0E22"></i><i style="background:#F7D58A"></i></button>
+          <button type="button" aria-label="Peach"><i style="background:#F0866A"></i><i style="background:#FFD9A8"></i></button>
+        </div>
+        <div style="margin-top:auto;padding-top:18px"><button class="btn-p" type="button" data-go="feed">Show my posters ✨</button></div>
+      </div>
+    </section>
+
+    <!-- 4. Feed -->
+    <section class="scr" id="s-feed">
+      <div class="chead"><span class="m">M</span><b>Today</b><button type="button" data-go="paywall" aria-label="Profile">◉</button></div>
+      <div class="scroll">
+        <div class="fhead"><h3>Made for you today</h3><p id="feed-sub">Ready to post. Tap one to use it or change it in chat.</p></div>
+        <div class="fgrid" id="fgrid"></div>
+      </div>
+      <div class="fab"><button class="btn-p" type="button" data-go="chat">✨ Make a new poster</button></div>
+    </section>
+
+    <!-- 5. Chat -->
+    <section class="scr" id="s-chat">
+      <div class="chead"><button type="button" data-go="feed" aria-label="Back" style="color:var(--a-ink)">‹</button><b>Magic Poster</b><button type="button" data-go="paywall" aria-label="Profile">◉</button></div>
+      <div class="scroll"><div class="msgs" id="msgs"></div></div>
+      <div class="sugg" id="sugg"></div>
+      <form class="compose" id="compose"><input id="ask" placeholder="Type a message…" autocomplete="off" aria-label="Describe your poster"><button type="submit" aria-label="Send">➤</button></form>
+      <div class="sheet" id="dis-sheet" role="dialog" aria-label="What went wrong">
+        <div class="grab"></div>
+        <div style="font-weight:700;font-size:17px">What went wrong?</div>
+        <div class="sub2">Your answer helps us make better posters.</div>
+        <div class="reasons" id="reasons">
+          <button type="button">Spelling mistake in the text</button>
+          <button type="button">Wrong offer or details</button>
+          <button type="button">Doesn't look like my brand</button>
+          <button type="button">Text is hard to read</button>
+        </div>
+        <button class="btn-p" type="button" id="dis-go" disabled>Send and fix it</button>
+      </div>
+    </section>
+
+    <!-- 6. Viewer -->
+    <section class="scr viewer" id="s-viewer">
+      <button class="x" type="button" data-go="chat" aria-label="Close">✕</button>
+      <div class="vp" id="vp"></div>
+      <div class="saved" id="saved">Saved to Photos ✓</div>
+      <div class="vacts"><button class="btn-p" type="button" id="v-save">⬇ Save</button><button class="btn-p" type="button" id="v-share" style="background:none;border:1px solid rgba(255,255,255,.25)">⤴ Share</button></div>
+      <div class="sheet" id="share-sheet" role="dialog" aria-label="Share">
+        <div class="grab"></div>
+        <div style="font-weight:700;font-size:16px">Share poster</div>
+        <div class="share-row">
+          <button type="button" data-share="Instagram"><i style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)">IG</i>Instagram</button>
+          <button type="button" data-share="Facebook"><i style="background:#1877F2">f</i>Facebook</button>
+          <button type="button" data-share="WhatsApp"><i style="background:#25D366">W</i>WhatsApp</button>
+          <button type="button" data-share="Print"><i style="background:#3A3646">⎙</i>Print</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Paywall -->
+    <section class="scr" id="s-paywall">
+      <div class="pw scroll">
+        <button type="button" data-go="chat" aria-label="Close" style="align-self:flex-end;color:var(--mut);font-size:18px">✕</button>
+        <div class="stack" id="stack"></div>
+        <h2>Keep the posters <em>coming</em></h2>
+        <p class="sub2" style="font-size:13.5px;margin-top:6px" id="pw-line">Go Pro to keep going.</p>
+        <div class="ben">
+          <div><i>✓</i><span>Unlimited posters in chat<small>Ask for changes as often as you like</small></span></div>
+          <div><i>✓</i><span>A fresh poster every morning<small>Made for your business before you open</small></span></div>
+          <div><i>✓</i><span>Your logo and name on every poster<small>Set up once, used everywhere</small></span></div>
+        </div>
+        <div style="margin-top:auto"><button class="btn-p" type="button" id="pw-go">Start Pro</button><button class="later" type="button" data-go="feed">Maybe later</button></div>
+      </div>
+    </section>
+
+    <div class="sheet-bg"></div>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <div class="home-ind"></div>
+  </div></div>
+</main>
+
+<script src="../shell.js"></script>
+<script>
+(function(){
+  var $ = P.$, $$ = P.$$;
+  var CUP = '<svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 20h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z"/><path d="M34 23h3a4 4 0 0 1 0 8h-3"/><path d="M17 8c-2 3 2 4 0 7M23 8c-2 3 2 4 0 7M29 8c-2 3 2 4 0 7"/></svg>';
+  var GLASS = '<svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 12h22l-3 30H16z"/><path d="M27 4l-2 20"/><rect x="18" y="20" width="5" height="5" rx="1"/><rect x="24" y="24" width="5" height="5" rx="1"/></svg>';
+  var LAMP = '<svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 32c4 6 28 6 32 0z"/><path d="M24 31c-4-4-4-10 0-16 4 6 4 12 0 16z"/><path d="M24 8v3"/></svg>';
+  var SUN = '<svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="24" cy="28" r="9"/><path d="M6 38h36M24 10v5M10 18l3 3M38 18l-3 3"/></svg>';
+  var POSTERS = {
+    latte:{cls:'pz-green', ico:CUP, k:'WEEKEND ONLY', h:'2 FOR 1', s:'ON EVERY LATTE', d:'SATURDAY & SUNDAY · 7–11AM', f:'IN-STORE ONLY', ask:'2 for 1 on lattes, Saturday and Sunday 7–11am', reply:"Here's your weekend poster."},
+    brew:{cls:'pz-cream', ico:GLASS, k:'NEW ON THE MENU', h:'COLD BREW', s:'SINGLE ORIGIN · ETHIOPIA', d:'SLOW-STEEPED 18 HOURS', f:'SERVED OVER ICE', ask:'Now one for the new cold brew launch, make it bold', reply:'Cold brew launch, done.'},
+    diwali:{cls:'pz-festive', ico:LAMP, k:'HAPPY DIWALI', h:'20% off', s:'ON ALL PASTRIES', d:'THIS WEEK ONLY', f:'WISHING YOU LIGHT', ask:'Diwali poster: 20% off all pastries this week', reply:'Happy Diwali poster, ready.'},
+    morning:{cls:'pz-sun', ico:SUN, k:'GOOD MORNING', h:'FRESH OUT', s:'CROISSANTS AT 8AM', d:'OPEN 7AM – 9PM', f:'SEE YOU SOON', ask:'', reply:''}
+  };
+  var VARIANT = {'pz-green':'pz-ink','pz-cream':'pz-lilac','pz-festive':'pz-green','pz-sun':'pz-cream','pz-ink':'pz-cream','pz-lilac':'pz-green'};
+  var made = 0, current = null, lastCard = null, feedShown = false;
+  function biz(){ return ($('#biz').value || 'Your Business').trim(); }
+
+  function poster(d, cls){
+    var el = document.createElement('div'); el.className = 'poster ' + (cls || d.cls);
+    el.innerHTML = '<span class="frame"></span>' + d.ico + '<div class="k"></div><div class="h"></div><div class="s"></div><div class="d"></div><div class="b"></div><div class="f"></div>';
+    ['k','h','s','d','f'].forEach(function(x){ el.querySelector('.' + x).textContent = d[x]; });
+    el.querySelector('.b').textContent = biz().toUpperCase();
+    return el;
+  }
+
+  // setup choices
+  $$('#topics .pill').forEach(function(b){ b.addEventListener('click', function(){ b.classList.toggle('on'); }); });
+  $$('#swatches button').forEach(function(b){ b.addEventListener('click', function(){ $$('#swatches button').forEach(function(x){ x.classList.toggle('on', x === b); }); }); });
+
+  function buildFeed(){
+    var g = $('#fgrid'); g.innerHTML = '';
+    [['morning','Morning post'],['latte','Weekend offer'],['diwali','Festival'],['brew','New item']].forEach(function(x){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'fitem';
+      b.appendChild(poster(POSTERS[x[0]])); var t = document.createElement('span'); t.className = 'tagx'; t.textContent = x[1]; b.appendChild(t);
+      b.addEventListener('click', function(){ openViewer(POSTERS[x[0]], POSTERS[x[0]].cls); });
+      g.appendChild(b);
+    });
+    $('#feed-sub').textContent = 'For ' + biz() + '. Ready to post. Tap one to use it.';
+  }
+
+  function scrollDown(){ var s = $('#s-chat .scroll'); setTimeout(function(){ s.scrollTop = s.scrollHeight; }, 30); }
+  function bubble(cls, text){ var d = document.createElement('div'); d.className = cls; d.textContent = text; $('#msgs').appendChild(d); scrollDown(); return d; }
+  function suggestions(){
+    var box = $('#sugg'); box.innerHTML = '';
+    ['latte','brew','diwali'].forEach(function(k){ var b = document.createElement('button'); b.type = 'button'; b.textContent = POSTERS[k].ask; b.addEventListener('click', function(){ ask(POSTERS[k].ask, k); }); box.appendChild(b); });
+  }
+
+  async function ask(text, key){
+    bubble('me', text);
+    var d = key ? POSTERS[key] : custom(text);
+    if(!key) bubble('bot', 'On it.');
+    await generate(d, d.cls, key ? d.reply : "Here's a first version.");
+  }
+  function custom(text){
+    var words = text.replace(/[^\w%₹& ]/g, '').split(/\s+/).filter(Boolean);
+    var h = words.slice(0, 3).join(' ').toUpperCase() || 'NEW POSTER';
+    var rest = words.slice(3, 8).join(' ').toUpperCase();
+    var pool = ['pz-green','pz-cream','pz-ink','pz-lilac','pz-sun'];
+    return {cls:pool[made % pool.length], ico:CUP, k:'THIS WEEK', h:h, s:rest || 'AT ' + biz().toUpperCase(), d:'ASK US IN STORE', f:'LIMITED TIME'};
+  }
+  async function generate(d, cls, caption){
+    var card = document.createElement('div'); card.className = 'pcard';
+    card.innerHTML = '<div class="gen">✦</div><div class="gen-cap">Creating your image… this can take a little while.</div>';
+    $('#msgs').appendChild(card); scrollDown();
+    await P.wait(2200);
+    card.innerHTML = '';
+    var cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = caption; card.appendChild(cap);
+    var pz = poster(d, cls); card.appendChild(pz);
+    var acts = document.createElement('div'); acts.className = 'acts';
+    acts.innerHTML = '<button class="sv" type="button">⬇ Save</button><button class="sh" type="button">⤴ Share</button>';
+    card.appendChild(acts);
+    var rate = document.createElement('div'); rate.className = 'rate';
+    rate.innerHTML = '<button type="button" aria-label="Like">👍</button><button type="button" aria-label="Dislike">👎</button>';
+    card.appendChild(rate);
+    acts.children[0].addEventListener('click', function(){ openViewer(d, cls, true); });
+    acts.children[1].addEventListener('click', function(){ openViewer(d, cls); setTimeout(function(){ P.sheet('share-sheet', true); }, 350); });
+    pz.addEventListener('click', function(){ openViewer(d, cls); });
+    rate.children[0].addEventListener('click', function(){ rate.children[0].classList.add('on'); rate.children[1].classList.remove('on'); P.toast('Thanks! Liked'); P.setNote('Feedback', 'Likes, dislikes, saves and shares are logged per prompt variant. I ran prompt variants across user buckets and compared these rates to pick the winners.'); });
+    rate.children[1].addEventListener('click', function(){ rate.children[1].classList.add('on'); rate.children[0].classList.remove('on'); current = {d:d, cls:cls}; lastCard = card; openDislike(); });
+    scrollDown();
+    made++;
+    if(made === 3) setTimeout(function(){ P.go('paywall'); }, 2600);
+  }
+  function openDislike(){
+    $$('#reasons button').forEach(function(b){ b.classList.remove('on'); }); $('#dis-go').disabled = true;
+    P.sheet('dis-sheet', true);
+    P.setNote('Offline eval', 'Every dislike reason is saved with the prompt and the image. I turned 1,000 real dislike reports into an offline eval: a new prompt reached live tests only if it beat production by at least 80% and fixed the original complaints.', ['1,000','real dislikes in the release eval']);
+  }
+  $$('#reasons button').forEach(function(b){ b.addEventListener('click', function(){ $$('#reasons button').forEach(function(x){ x.classList.toggle('on', x === b); }); $('#dis-go').disabled = false; }); });
+  $('#dis-go').addEventListener('click', async function(){
+    P.sheet('dis-sheet', false); P.toast('Thanks. Added to our test set');
+    var reason = $('#reasons button.on').textContent.toLowerCase();
+    bubble('bot', 'Sorry about that (' + reason + '). Here is a fixed version.');
+    await generate(current.d, VARIANT[current.cls] || 'pz-ink', 'Try this one.');
+  });
+
+  $('#compose').addEventListener('submit', function(e){ e.preventDefault(); var v = $('#ask').value.trim(); if(!v) return; $('#ask').value = ''; ask(v); });
+
+  // viewer
+  function openViewer(d, cls, save){
+    var vp = $('#vp'); vp.innerHTML = ''; vp.appendChild(poster(d, cls));
+    $('#saved').classList.remove('on'); P.go('viewer');
+    if(save) setTimeout(doSave, 300);
+  }
+  function doSave(){ $('#saved').classList.add('on'); setTimeout(function(){ $('#saved').classList.remove('on'); }, 2000); }
+  $('#v-save').addEventListener('click', doSave);
+  $('#v-share').addEventListener('click', function(){ P.sheet('share-sheet', true); });
+  $$('[data-share]').forEach(function(b){ b.addEventListener('click', function(){ P.sheet('share-sheet', false); P.toast('Opens ' + b.dataset.share + ' with the poster attached'); }); });
+
+  // paywall
+  $('#pw-go').addEventListener('click', function(){ P.toast('Store checkout opens here'); });
+
+  document.addEventListener('click', function(e){ var g = e.target.closest('[data-go]'); if(g) P.go(g.dataset.go); });
+
+  P.onGo = function(id){
+    if(id === 'feed') buildFeed();
+    if(id === 'chat' && !$('#msgs').children.length){
+      bubble('bot', 'Hi ' + biz() + '! What do you want to promote? Describe the offer and I will design it.');
+      suggestions();
+    }
+    if(id === 'paywall'){
+      var st = $('#stack'); st.innerHTML = '';
+      [['latte',-14,-70],['diwali',0,0],['brew',14,70]].forEach(function(x){ var p = poster(POSTERS[x[0]]); p.style.transform = 'translateX(' + x[2] + 'px) rotate(' + x[1] + 'deg)'; if(x[1] === 0){ p.style.zIndex = 2; p.style.top = '-6px'; } st.appendChild(p); });
+      $('#pw-line').textContent = made ? 'You have made ' + made + (made === 1 ? ' poster' : ' posters') + '. Go Pro to keep going.' : 'Go Pro to make as many as you like.';
+    }
+  };
+
+  P.init([
+    {id:'splash', title:'Sign in', kicker:'Landing', note:'One promise and one button. Users sign in with Google, so there is no form between them and a first poster.', stat:['47%','M2 retention']},
+    {id:'setup', title:'Business setup', kicker:'Onboarding', note:'Two fields. The business name goes on every poster and the description gives the AI context, so the first poster already looks like theirs.'},
+    {id:'setup2', title:'Topics and colours', kicker:'Onboarding', note:'A few taps decide what the morning posters are about, so people see posters made for them before they are asked to pay.'},
+    {id:'feed', title:'Made for you today', kicker:'Personalised feed', note:'Ready-made posters for this business, based on what it liked and saved before. A Gemini-powered feedback agent fills this feed, which cut generation costs.', stat:['~62%','lower generation cost']},
+    {id:'chat', title:'Chat to make a poster', kicker:'Models', note:'Describe the offer in plain words. Gemini 3.5 Flash turns the chat into a design prompt and GPT Image 2 draws it. I picked both after testing alternatives. Try 👎 on a poster to see the feedback loop.', stat:['21s','P95 generation time (sped up here)']},
+    {id:'viewer', title:'Save and share', kicker:'Outcome', note:'Save is the main button, and the saved poster opens full screen. Share goes straight to Instagram, Facebook, WhatsApp or print.', stat:['62.5%','of generated images downloaded']},
+    {id:'paywall', title:'Paywall', kicker:'Monetisation', note:'Value first: the paywall shows people the posters they already made. I A/B tested onboarding and the paywall.', stat:['3% → 14%','landing-to-paid conversion']}
+  ], 'splash');
+})();
+</script>
+</body>
+</html>

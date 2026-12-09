@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tota AI prototype · Mohit Raj</title>
+<meta name="description" content="Clickable prototype of Tota AI, a voice-first AI parrot companion in Hindi, English and Hinglish, with the hold-to-speak latency test.">
+<meta property="og:title" content="Tota AI prototype · Mohit Raj">
+<meta property="og:description" content="Voice-first AI companion. Try auto-detect against hold-to-speak and see the turn latency.">
+<meta property="og:image" content="https://mr4121.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Baloo+2:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="../shell.css">
+<style>
+.screen{--a-bg:#F2FAF4;--a-ink:#1B2A22;--a-sheet:#FFFFFF;--mut:#6B7C72;--g:#1E9E57;--g2:#2BB36A;--line:#E2EEE6;--card:#FFFFFF;
+  background:radial-gradient(60% 35% at 15% 20%,rgba(43,179,106,.14),transparent 70%),radial-gradient(50% 30% at 90% 75%,rgba(255,150,120,.16),transparent 70%),linear-gradient(180deg,#F1FAF3,#FFF7F0);font-family:"Baloo 2",system-ui,sans-serif;font-size:15px}
+.gbtn{background:var(--g);color:#fff;font-weight:700;border-radius:999px;padding:12px 20px;font-size:18px;width:100%;box-shadow:0 8px 20px rgba(30,158,87,.3);display:flex;align-items:center;justify-content:center;gap:8px}
+.gbtn:disabled{opacity:.45}
+.wrap{flex:1;display:flex;flex-direction:column;padding:16px 22px 26px}
+.h{font-size:26px;font-weight:800;line-height:1.1;text-align:center}
+.sub{color:var(--mut);font-size:13.5px;text-align:center;margin-top:2px}
+.parrots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 8px 6px}
+.pp{display:grid;justify-items:center;gap:4px;font-weight:600;font-size:14px}
+.pp .ring{width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.06);border:3px solid transparent;position:relative;transition:.2s}
+.pp.on .ring{border-color:var(--g)}
+.pp.on .ring::after{content:"✓";position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font-size:13px;display:grid;place-items:center}
+.pp svg{width:78px;height:78px}
+.nm{font-size:12px;color:var(--mut);margin:14px 0 6px}
+.in{width:100%;border:2px solid var(--g);border-radius:14px;padding:10px 14px;font-size:20px;font-weight:600;outline:none;background:#fff;font-family:inherit}
+.topb{display:flex;align-items:center;justify-content:space-between;padding:8px 18px}
+.brand{font-size:24px;font-weight:800;color:var(--g);display:flex;align-items:center;gap:6px}
+.pro{background:linear-gradient(90deg,#FF9A3C,#FF6A3D);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}
+.ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mut);font-size:18px}
+.halo{width:190px;height:190px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:20px auto 0;box-shadow:0 0 0 14px rgba(43,179,106,.08),0 0 0 30px rgba(43,179,106,.05),0 10px 30px rgba(0,0,0,.06)}
+.halo svg{width:128px;height:128px}
+.greet{text-align:center;margin-top:22px}
+.greet small{display:block;color:var(--mut);font-size:15px}
+.greet b{display:block;font-size:34px;font-weight:800;line-height:1.05}
+.greet span{color:var(--g);font-size:13.5px;font-weight:600}
+.mem{margin:16px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:13px;color:var(--mut);display:flex;gap:10px;align-items:center}
+.mem i{font-style:normal;font-size:16px}
+.link{color:var(--g);font-weight:600;font-size:14px;text-align:center;margin-top:12px;width:100%}
+/* call */
+.callwrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:6px 18px 26px;text-align:center}
+.timer{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.timer i{width:8px;height:8px;border-radius:50%;background:var(--g);display:block}
+.mode{display:flex;background:#fff;border-radius:999px;padding:3px;margin-top:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.mode button{border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.mode button.on{background:var(--g);color:#fff}
+.avatar{width:116px;height:116px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-top:12px;flex:none;position:relative;box-shadow:0 0 0 12px rgba(43,179,106,.08)}
+.avatar svg{width:78px;height:78px;transition:transform .2s}
+.avatar.talk svg{animation:bob .45s ease-in-out infinite alternate}
+.avatar.listen{box-shadow:0 0 0 12px rgba(43,179,106,.18),0 0 0 26px rgba(43,179,106,.08)}
+@keyframes bob{to{transform:translateY(-5px) rotate(-3deg)}}
+.status{font-size:19px;font-weight:700;margin-top:8px;min-height:28px}
+.status2{color:var(--mut);font-size:13px;min-height:20px}
+.wave{display:flex;gap:4px;align-items:center;height:30px;margin-top:4px}
+.wave i{display:block;width:4px;border-radius:4px;background:var(--g);height:6px;transition:height .12s}
+.bub{margin-top:6px;min-height:0;flex:1;overflow-y:auto;scrollbar-width:none;width:100%;max-width:100%;display:grid;gap:6px;align-content:start}
+.bub div{border-radius:16px;padding:7px 12px;font-size:14px;line-height:1.35;text-align:left}
+.bub .u{background:#fff;border:1px solid var(--line);justify-self:end}
+.bub .m{background:var(--g);color:#fff;justify-self:start}
+.lat{font:500 11px "Geist Mono",monospace;color:var(--mut);margin-top:6px;min-height:16px}
+.lat b{color:var(--a-ink)}
+.ctrl{margin-top:8px;flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;padding:0 8px}
+.ctrl .side{display:grid;justify-items:center;gap:2px;font-size:11.5px;color:var(--mut)}
+.ctrl .side span{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.mic{width:76px;height:76px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 10px 24px rgba(30,158,87,.35);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s}
+.mic.down{transform:scale(1.1);background:#178A4A}
+.mic:disabled{opacity:.5}
+.miclbl{font-size:12px;color:var(--mut);margin-top:6px;font-weight:600}
+.end{width:46px;height:46px;border-radius:50%;background:#EF4444;color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 4px 12px rgba(239,68,68,.35)}
+/* chat */
+.chead{display:flex;align-items:center;gap:10px;padding:6px 16px 10px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.6)}
+.chead svg{width:34px;height:34px}
+.chead b{display:block;font-size:16px;line-height:1}
+.chead small{color:var(--g);font-size:11.5px}
+.msgs{padding:14px 14px;display:flex;flex-direction:column;gap:8px}
+.msgs .u{align-self:flex-end;background:var(--g);color:#fff;border-radius:16px 16px 4px 16px;padding:7px 12px;max-width:80%;font-size:14px;line-height:1.35}
+.msgs .m{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:7px 12px;max-width:80%;font-size:14px;line-height:1.35}
+.msgs .day{align-self:center;font-size:11px;color:var(--mut);background:#fff;border-radius:999px;padding:2px 10px}
+.memcard{align-self:stretch;background:#FFF6E8;border:1px dashed #F2B66B;border-radius:14px;padding:8px 12px;font-size:13px;color:#7A4A12}
+.compose{display:flex;gap:8px;align-items:center;margin:6px 12px 22px}
+.compose input{flex:1;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;outline:none;font-family:inherit}
+.compose button{width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center}
+</style>
+</head>
+<body>
+<header class="pbar">
+  <a href="../../#case-tota">← Mohit Raj · Portfolio</a>
+  <span class="tag">Tota AI · Prototype</span>
+  <button class="nb" type="button">Notes</button>
+</header>
+<main class="stage">
+  <aside class="notes" aria-label="Notes on this prototype">
+    <div>
+      <span class="kick">Clickable prototype · Voice AI</span>
+      <h1>Tota AI</h1>
+      <p class="lede">A voice-first AI parrot companion that talks in Hindi, English and Hinglish. On the call screen, press and hold the mic to talk.</p>
+    </div>
+    <div class="note"><h2 id="note-h"></h2><p id="note-p"></p><span class="stat" id="note-stat" hidden></span></div>
+    <ol class="steps" id="steps"></ol>
+    <div class="prow"><button class="pbtn" id="restart" type="button">Restart</button><a class="pbtn" href="https://play.google.com/store/apps/details?id=com.primetrace.companion.tota.ai" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Real app ↗</a></div>
+    <p class="fine">Prototype I built to show the shipped flow. The conversation is scripted and the timings are simulated to show the difference between the two modes. Numbers in the notes are from the live product.</p>
+  </aside>
+
+  <div class="device"><div class="screen" id="app">
+    <div class="sbar"><span>9:41</span><i><s></s><b></b></i></div>
+
+    <!-- 1. Pick a parrot -->
+    <section class="scr" id="s-pick">
+      <div class="wrap scroll">
+        <div class="h">अपना तोता चुनो</div>
+        <div class="sub">Pick a parrot and give him a name</div>
+        <div class="parrots" id="parrots"></div>
+        <div class="nm">तोते का नाम</div>
+        <input class="in" id="pname" value="मिथु" maxlength="12" aria-label="Parrot name">
+        <div style="margin-top:auto;padding-top:18px"><button class="gbtn" type="button" data-go="home">हो गया</button></div>
+      </div>
+    </section>
+
+    <!-- 2. Home -->
+    <section class="scr" id="s-home">
+      <div class="topb"><span class="ic">👤</span><span class="brand">Tota <span class="pro">Pro</span></span><span class="ic">⚙</span></div>
+      <div class="wrap" style="padding-top:0">
+        <div class="halo" id="home-av"></div>
+        <div class="greet"><small>नमस्ते! 👋</small><b>Aarav</b><span id="home-line">हमेशा बात करने को तैयार</span></div>
+        <div class="mem" id="home-mem" hidden><i>💭</i><span id="home-mem-t"></span></div>
+        <div style="margin-top:auto"><button class="gbtn" type="button" data-go="call">🎤 बात करें</button><button class="link" type="button" data-go="chat">Or type a message</button></div>
+      </div>
+    </section>
+
+    <!-- 3. Call -->
+    <section class="scr" id="s-call">
+      <div class="callwrap">
+        <span class="timer"><i></i><span id="clock">00:00</span></span>
+        <div class="mode" role="group" aria-label="Talk mode"><button type="button" data-mode="auto">Auto-detect</button><button type="button" data-mode="hold" class="on">Hold to speak</button></div>
+        <div class="avatar" id="call-av"></div>
+        <div class="status" id="st1"></div>
+        <div class="status2" id="st2"></div>
+        <div class="wave" id="wave"></div>
+        <div class="bub" id="bub"></div>
+        <div class="lat" id="lat"></div>
+        <div class="ctrl">
+          <div class="side"><span>🔇</span>Mute</div>
+          <div style="display:grid;justify-items:center"><button class="mic" id="mic" type="button" aria-label="Hold to speak">🎤</button><div class="miclbl" id="miclbl">Hold to speak</div></div>
+          <div class="side"><button class="end" type="button" id="end" aria-label="End call">✆</button>End</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Chat + memory -->
+    <section class="scr" id="s-chat">
+      <div class="chead"><button type="button" data-go="home" aria-label="Back" style="font-size:22px">‹</button><span id="chat-av"></span><div><b id="chat-name">मिथु</b><small>● online</small></div></div>
+      <div class="scroll"><div class="msgs" id="msgs"></div></div>
+      <form class="compose" id="compose"><input id="say" placeholder="Message…" autocomplete="off" aria-label="Message"><button type="submit" aria-label="Send">➤</button></form>
+    </section>
+
+    <div class="sheet-bg"></div>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <div class="home-ind"></div>
+  </div></div>
+</main>
+
+<script src="../shell.js"></script>
+<script>
+(function(){
+  var $ = P.$, $$ = P.$$;
+  var COLORS = [['#2EAF5C','#1F8E48','मिथु','Mithu'],['#3C9BF0','#2A7DD0','चिंटू','Chintu'],['#F7C33B','#E3A21A','सोना','Sona'],['#9B7BEA','#7E5DD6','राजा','Raja']];
+  var pick = 0;
+  function bird(c){
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 22 L34 4 L44 18 Z M50 18 L50 0 L57 17 Z M62 22 L68 5 L60 19 Z" fill="' + c[1] + '"/>' +
+      '<ellipse cx="50" cy="56" rx="36" ry="38" fill="' + c[0] + '"/>' +
+      '<circle cx="37" cy="48" r="11" fill="#fff"/><circle cx="63" cy="48" r="11" fill="#fff"/>' +
+      '<circle cx="39" cy="49" r="6" fill="#1B1B1B"/><circle cx="61" cy="49" r="6" fill="#1B1B1B"/>' +
+      '<circle cx="41" cy="46.5" r="2" fill="#fff"/><circle cx="63" cy="46.5" r="2" fill="#fff"/>' +
+      '<path d="M41 62 Q50 58 59 62 Q57 78 50 84 Q43 78 41 62 Z" fill="#FF6B3D"/><path d="M43 63 Q50 60 57 63" stroke="#E2502A" stroke-width="2" fill="none"/>' +
+      '<path d="M24 64c0-3 4-3 4 0 0-3 4-3 4 0 0 3-4 5-4 6-0-1-4-3-4-6z" fill="#FF8FA3"/><path d="M68 64c0-3 4-3 4 0 0-3 4-3 4 0 0 3-4 5-4 6 0-1-4-3-4-6z" fill="#FF8FA3"/></svg>';
+  }
+  function name(){ return ($('#pname').value || 'मिथु').trim(); }
+  var box = $('#parrots');
+  COLORS.forEach(function(c, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pp' + (i === 0 ? ' on' : '');
+    b.innerHTML = '<span class="ring">' + bird(c) + '</span>' + c[3];
+    b.addEventListener('click', function(){ pick = i; $$('#parrots .pp').forEach(function(x, j){ x.classList.toggle('on', j === i); }); $('#pname').value = c[2]; });
+    box.appendChild(b);
+  });
+
+  // scripted conversation
+  var TURNS = [
+    ['Aaj school mein bahut boring din tha', 'Arre, kya hua Aarav? Kaunsi class sabse boring thi? Batao, main sun raha hoon 🙂'],
+    ['Maths. Friday ko test hai aur fractions samajh nahi aa rahe', 'Fractions? Easy hai yaar! Ek pizza socho, 8 slices. Tumne 3 khaye toh 3/8 kha liya. Ek aur try karein?'],
+    ['Haan, ek aur poochho', 'Chalo! 4 slices mein se 1 bacha. Kitna fraction bacha? 🍕'],
+    ['One by four!', 'Ekdum sahi! 🎉 Main yaad rakhunga ki Friday ko tumhara maths test hai. Test ke baad batana kaisa gaya!'],
+    ['Good night Mithu', 'Good night Aarav! Kal phir baat karenge 💚']
+  ];
+  var turn = 0, mode = 'hold', busy = false, holding = false, log = [], timerH = null, secs = 0, waveH = null;
+  var wave = $('#wave'); for(var i = 0; i < 18; i++){ wave.appendChild(document.createElement('i')); }
+  function waveOn(on){ clearInterval(waveH); var bars = $$('#wave i'); if(!on){ bars.forEach(function(b){ b.style.height = '6px'; }); return; } waveH = setInterval(function(){ bars.forEach(function(b){ b.style.height = (6 + Math.random() * 26) + 'px'; }); }, 120); }
+  function status(a, b){ $('#st1').textContent = a; $('#st2').textContent = b || ''; }
+  function bubbles(u, m){ var b = $('#bub'); b.innerHTML = ''; if(u){ var x = document.createElement('div'); x.className = 'u'; x.textContent = u; b.appendChild(x); } if(m){ var y = document.createElement('div'); y.className = 'm'; y.textContent = m; b.appendChild(y); } }
+  async function type(el, text){ var b = $('#bub'); el.textContent = ''; for(var i = 0; i < text.length; i += 2){ el.textContent = text.slice(0, i + 2); b.scrollTop = b.scrollHeight; await P.wait(28); } }
+
+  function idle(){
+    var n = name();
+    status(mode === 'hold' ? n + ' सुनने को तैयार है' : 'Tap the mic and talk', mode === 'hold' ? 'Press and hold the mic, let go when you are done' : n + ' replies when you stop talking');
+    $('#miclbl').textContent = mode === 'hold' ? 'Hold to speak' : 'Tap to talk';
+    $('#call-av').classList.remove('talk', 'listen');
+  }
+
+  async function userSpeaks(){
+    var n = name(), t = TURNS[turn % TURNS.length];
+    $('#call-av').classList.add('listen'); waveOn(true);
+    status(n + ' सुन रहा है…', 'बोलो, मैं सुन रहा हूँ');
+    bubbles(t[0], null); var u = $('#bub .u'); await type(u, t[0]);
+    return t;
+  }
+  async function reply(t, waitMs){
+    var n = name();
+    busy = true; $('#mic').disabled = true; waveOn(false); $('#call-av').classList.remove('listen');
+    var t0 = performance.now();
+    if(waitMs){ status('…', 'Waiting to be sure you finished'); await P.wait(waitMs); }
+    var stt = 300 + Math.random() * 150, llm = 900 + Math.random() * 350, tts = 450 + Math.random() * 200;
+    status(n + ' सोच रहा है…', 'Listening → thinking → speaking'); await P.wait(stt + llm + tts);
+    var total = (performance.now() - t0) / 1000;
+    $('#call-av').classList.add('talk'); waveOn(true); status(n + ' बोल रहा है…', '');
+    bubbles(t[0], ''); var m = document.createElement('div'); m.className = 'm'; $('#bub').appendChild(m); await type(m, t[1].replace('Mithu', n));
+    $('#lat').innerHTML = 'Reply after <b>' + total.toFixed(1) + 's</b> · ' + (waitMs ? 'auto-detect' : 'hold to speak') + ' · simulated';
+    log.push({u:t[0], m:t[1], mode:mode, s:total});
+    P.setNote('Turn latency', 'Speech to text with IndicConformer, the reply from a self-hosted Gemma 26B, and the voice from Smallest AI Lightning v3.1, with Gemini 3.1 Flash Lite and Gemini 2.5 Flash TTS as fallbacks. ' + (waitMs ? 'In this demo, auto-detect waits to be sure you have finished talking.' : 'Letting go of the mic tells the app you are done, so it can start replying straight away.') + ' Try the other mode.', [waitMs ? '~6s' : '<3s', waitMs ? 'per turn with auto-detect' : 'per turn with hold to speak']);
+    turn++;
+    await P.wait(900); waveOn(false); $('#call-av').classList.remove('talk');
+    busy = false; $('#mic').disabled = false; idle();
+  }
+
+  var mic = $('#mic'), pending = null;
+  function down(e){
+    if(busy) return; e.preventDefault();
+    if(mode === 'auto'){ autoTurn(); return; }
+    holding = true; mic.classList.add('down'); pending = userSpeaks();
+  }
+  async function up(){
+    if(!holding) return; holding = false; mic.classList.remove('down');
+    var t = await pending; reply(t, 0);
+  }
+  async function autoTurn(){
+    busy = true; mic.disabled = true;
+    var t = await userSpeaks(); await P.wait(400); await reply(t, 3700);
+  }
+  mic.addEventListener('pointerdown', down);
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ mic.addEventListener(ev, up); });
+  mic.addEventListener('keydown', function(e){ if((e.key === ' ' || e.key === 'Enter') && !e.repeat){ down(e); } });
+  mic.addEventListener('keyup', function(e){ if(e.key === ' ' || e.key === 'Enter'){ up(); } });
+  $$('.mode button').forEach(function(b){ b.addEventListener('click', function(){ if(busy) return; mode = b.dataset.mode; $$('.mode button').forEach(function(x){ x.classList.toggle('on', x === b); }); $('#lat').textContent = ''; bubbles(); idle(); }); });
+  $('#end').addEventListener('click', function(){ P.go('chat'); });
+
+  // chat
+  function buildChat(){
+    var m = $('#msgs'); m.innerHTML = '';
+    var d = document.createElement('div'); d.className = 'day'; d.textContent = log.length ? 'Call · just now' : 'Today'; m.appendChild(d);
+    var lines = log.length ? log : [{u:'Hi ' + name(), m:'Namaste Aarav! Kaise ho aaj? 🙂'}];
+    lines.forEach(function(x){ var a = document.createElement('div'); a.className = 'u'; a.textContent = x.u; m.appendChild(a); var b = document.createElement('div'); b.className = 'm'; b.textContent = x.m; m.appendChild(b); });
+    if(log.length > 1){ var c = document.createElement('div'); c.className = 'memcard'; c.textContent = '💭 ' + name() + ' will remember: Aarav has a maths test on Friday.'; m.appendChild(c); }
+  }
+  $('#compose').addEventListener('submit', async function(e){
+    e.preventDefault(); var v = $('#say').value.trim(); if(!v) return; $('#say').value = '';
+    var m = $('#msgs'), a = document.createElement('div'); a.className = 'u'; a.textContent = v; m.appendChild(a);
+    var sc = $('#s-chat .scroll'); sc.scrollTop = sc.scrollHeight; await P.wait(900);
+    var b = document.createElement('div'); b.className = 'm'; b.textContent = 'Hmm, accha! Aur batao? Call pe baat karein toh aur maza aayega 🎤'; m.appendChild(b); sc.scrollTop = sc.scrollHeight;
+  });
+
+  document.addEventListener('click', function(e){ var g = e.target.closest('[data-go]'); if(g) P.go(g.dataset.go); });
+
+  P.onGo = function(id){
+    var c = COLORS[pick];
+    if(id === 'home'){
+      $('#home-av').innerHTML = bird(c); $('#home-line').textContent = name() + ' हमेशा बात करने को तैयार';
+      var remembered = log.length > 1; $('#home-mem').hidden = !remembered;
+      if(remembered) $('#home-mem-t').textContent = name() + ' remembers: maths test on Friday. He will ask how it went.';
+    }
+    if(id === 'call'){
+      $('#call-av').innerHTML = bird(c); bubbles(); $('#lat').textContent = ''; idle();
+      clearInterval(timerH); secs = 0; timerH = setInterval(function(){ secs++; $('#clock').textContent = String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0'); }, 1000);
+    } else clearInterval(timerH);
+    if(id === 'chat'){ $('#chat-av').innerHTML = bird(c); $('#chat-name').textContent = name(); buildChat(); }
+  };
+
+  P.init([
+    {id:'pick', title:'Pick your parrot', kicker:'Onboarding', note:'Choosing a parrot and naming him is the whole onboarding, so the first call can start within seconds.'},
+    {id:'home', title:'Home', kicker:'Voice first', note:'One big button: बात करें, "let\'s talk". Typing is there, but the product is built around voice in Hindi, English or Hinglish. It is a subscription app.'},
+    {id:'call', title:'Call: hold to speak', kicker:'The latency test', note:'Press and hold the mic, say your line, let go. Then switch to Auto-detect and compare. I ran hold-to-speak as a test to cut the wait between turns.', stat:['~6s → <3s','turn-to-turn latency']},
+    {id:'chat', title:'Chat and memory', kicker:'Memory', note:'Calls show up as chat, and the parrot has persistent memory, like a test on Friday, so the next call can pick up where this one left off.', stat:['26%','M3 retention · sessions tripled to 13 min']}
+  ], 'pick');
+})();
+</script>
+</body>
+</html>
