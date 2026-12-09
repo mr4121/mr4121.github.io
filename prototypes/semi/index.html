@@ -122,6 +122,10 @@
 .prof-limit strong span{font:400 14px "Geist",sans-serif;color:var(--mut);margin-left:6px}
 .prof-limit .bar{width:100%;height:7px;margin-top:14px}
 .sample{font-size:10.5px;color:var(--mut);text-align:center;margin-top:8px}
+.realv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vtag{position:absolute;left:14px;top:52px;z-index:3;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;display:grid;place-items:center;z-index:3}
+@media (max-width:860px){.vtag{top:12px}}
 </style>
 </head>
 <body>
@@ -139,7 +143,7 @@
     </div>
     <div class="note"><h2 id="note-h"></h2><p id="note-p"></p><span class="stat" id="note-stat" hidden></span></div>
     <ol class="steps" id="steps"></ol>
-    <div class="prow"><button class="pbtn" id="restart" type="button">Restart</button><a class="pbtn" href="https://play.google.com/store/apps/details?id=com.semi.emi.onlineshopping.android" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" id="store">Real app ↗</a></div>
+    <div class="prow"><button class="pbtn" id="restart" type="button">Restart</button><button class="pbtn" type="button" id="watch">▶ Real app video</button><a class="pbtn" href="https://play.google.com/store/apps/details?id=com.semi.emi.onlineshopping.android" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" id="store">Real app ↗</a></div>
     <p class="fine">Prototype I built to show the shipped flow. Sample data only: nothing you type is sent anywhere. Numbers in the notes are from the live product.</p>
   </aside>
 
@@ -331,6 +335,13 @@
       </div>
     </section>
 
+    <!-- 11. Real app video -->
+    <section class="scr" id="s-real" style="padding-top:0;background:#000">
+      <video class="realv" id="realv" src="semi-real.mp4" muted playsinline loop preload="metadata" aria-label="Video of the real sEMI app in use"></video>
+      <span class="vtag">Real app · filmed on a test phone</span>
+      <button class="vplay" id="vplay" type="button" aria-label="Play">▶</button>
+    </section>
+
     <div class="sheet-bg"></div>
     <div class="toast" role="status" aria-live="polite"></div>
     <div class="home-ind"></div>
@@ -390,6 +401,7 @@
   }
 
   P.onGo = function(id){
+    if(id === 'real'){ rv.currentTime = 0; playReal(); } else if(!rv.paused){ rv.pause(); $('#vplay').hidden = false; }
     var p = state.p, parts = split(p.price, state.months);
     if(id === 'address'){
       $('#ad-img').src = p.img; $('#ad-name').textContent = p.name;
@@ -444,6 +456,13 @@
     P.sheet('upi-sheet', false); P.go('done');
   });
 
+  // real app video
+  var rv = $('#realv');
+  function playReal(){ var pr = rv.play(); if(pr && pr.catch) pr.catch(function(){}); $('#vplay').hidden = true; }
+  $('#vplay').addEventListener('click', playReal);
+  rv.addEventListener('click', function(){ if(rv.paused) playReal(); else { rv.pause(); $('#vplay').hidden = false; } });
+  $('#watch').addEventListener('click', function(){ P.go('real'); document.body.classList.remove('show-notes'); });
+
   // generic links
   document.addEventListener('click', function(e){
     var g = e.target.closest('[data-go]'); if(g){ var t = g.dataset.go; if(t === 'done-orders') t = state.placed ? 'done' : 'profile'; P.go(t); return; }
@@ -460,7 +479,8 @@
     {id:'agree', title:'Agreement and eSign', kicker:'Loan agreement', note:'Key facts first, then the repayment schedule, then a single Aadhaar OTP to sign. Part of the checkout redesign that lifted the final step.', stat:['3% → 15%','final-step checkout conversion']},
     {id:'autopay', title:'UPI AutoPay', kicker:'Collections', note:'AutoPay is set up before the order is placed, so repayment does not depend on memory. WhatsApp reminders and a Pay Now gate do the rest.', stat:['95%','EMI recovery']},
     {id:'done', title:'Order placed', kicker:'Confirmation', note:'The confirmation repeats the EMI schedule and the first due date, so there are no surprises when AutoPay runs.'},
-    {id:'profile', title:'Limit and Pay Now', kicker:'Profile', note:'The limit is always one tap away, and Pay Now lets people pay an EMI early and free up their limit.', stat:['₹47','CAC across 10K installs and 570+ buyers']}
+    {id:'profile', title:'Limit and Pay Now', kicker:'Profile', note:'The limit is always one tap away, and Pay Now lets people pay an EMI early and free up their limit.', stat:['₹47','CAC across 10K installs and 570+ buyers']},
+    {id:'real', title:'Watch the real app', kicker:'The live app', note:'A short video of the live sEMI app on an Android phone: launch, home feed, categories, a product with its EMI plan, and the loan agreement. Personal details are cut out.'}
   ], 'home');
 })();
 </script>

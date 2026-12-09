@@ -32,10 +32,13 @@
       P.go(first || list[0].id);
     },
     go: function(id){
-      if(!$('#s-' + id)) return;
-      $$('.scr').forEach(function(x){ x.classList.toggle('on', x.id === 's-' + id); });
+      // a step can reuse another step's screen with { screen: 'otherId' }
+      var st = steps.filter(function(x){ return x.id === id; })[0];
+      var scr = (st && st.screen) || id;
+      if(!$('#s-' + scr)) return;
+      $$('.scr').forEach(function(x){ x.classList.toggle('on', x.id === 's-' + scr); });
       cur = id; seen[id] = true; render();
-      var sc = $('#s-' + id + ' .scroll'); if(sc) sc.scrollTop = 0;
+      var sc = $('#s-' + scr + ' .scroll'); if(sc) sc.scrollTop = 0;
       if(P.onGo) P.onGo(id);
     },
     toast: function(msg){
